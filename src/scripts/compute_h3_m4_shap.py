@@ -3,6 +3,7 @@
 Saves:
   - outputs/h3_propensity/metrics/stage2_m4_oot_shap_top20.csv
   - outputs/h3_propensity/figures/pres_03_m4_shap_oot.png
+  - outputs/h3_propensity/figures/pres_03_m4_shap_beeswarm.png
 """
 from __future__ import annotations
 
@@ -65,6 +66,47 @@ FRIENDLY_NAMES = {
 }
 
 
+def plot_beeswarm(shap_values, feature_values, columns, ranked_features):
+    """Show one point per evaluated customer for each displayed feature."""
+    fig, ax = plt.subplots(figsize=(10.7, 4.7))
+    cmap = plt.get_cmap("coolwarm")
+    rng = np.random.default_rng(42)
+    chosen = rng.choice(len(shap_values), min(3500, len(shap_values)), replace=False)
+    for position, name in enumerate(reversed(ranked_features)):
+        index = columns.index(name)
+        effects = shap_values[chosen, index]
+        values = feature_values[chosen, index]
+        valid = np.isfinite(values)
+        colors = np.full((len(values), 4), [0.62, 0.65, 0.69, 1.0])
+        if valid.any():
+            low, high = np.percentile(values[valid], [5, 95])
+            if low == high:
+                low, high = values[valid].min(), values[valid].max()
+            scaled = np.clip((values[valid] - low) / (high - low), 0, 1) if high > low else np.full(valid.sum(), .5)
+            colors[valid] = cmap(scaled)
+        lo, hi = effects.min(), effects.max()
+        bins = np.minimum(79, ((effects-lo) * 79 / max(hi-lo, 1e-9)).astype(int))
+        jitter = np.zeros(len(effects))
+        for bucket in np.unique(bins):
+            points = rng.permutation(np.flatnonzero(bins == bucket))
+            stack = np.arange(len(points))
+            jitter[points] = np.ceil(stack / 2) * np.where(stack % 2 == 0, -1, 1)
+        jitter *= .37 / max(1, np.abs(jitter).max())
+        ax.scatter(effects, position+jitter, c=colors, s=7, alpha=.60, linewidths=0, rasterized=True)
+    ax.axvline(0, color="#94A3B8", linewidth=1)
+    ax.set_yticks(range(len(ranked_features)), [FRIENDLY_NAMES.get(name, name) for name in reversed(ranked_features)])
+    ax.set_xlabel("Giá trị TreeSHAP (đóng góp vào log-odds)")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.grid(axis="y", color="#E2E8F0", linewidth=.6)
+    ax.set_axisbelow(True)
+    cb = fig.colorbar(plt.cm.ScalarMappable(cmap=cmap), ax=ax, pad=.025)
+    cb.set_ticks([0,1], labels=["Thấp", "Cao"])
+    cb.set_label("Giá trị biến")
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "pres_03_m4_shap_beeswarm.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     t0 = time.perf_counter()
     locked = json.loads((METRICS_DIR / "fe_h3_150_locked.json").read_text(encoding="utf-8"))
@@ -114,7 +156,7 @@ def main() -> None:
         loss_function="Logloss",
         eval_metric="Logloss",
         random_seed=42,
-        thread_count=-1,
+        thread_count=6,
         verbose=False,
         allow_writing_files=False,
     )
@@ -127,7 +169,7 @@ def main() -> None:
     print(f"[SHAP] Fit done (best_iter={model.get_best_iteration()}) in {time.perf_counter()-t0:.1f}s. Computing TreeSHAP ...", flush=True)
 
     # Exact TreeSHAP on OOT fold 0 (20,328 clients)
-    shap_vals = model.get_feature_importance(Pool(X_ev), type="ShapValues")[:, :-1]
+    shap_vals = model.get_feature_importance(Pool(X_ev), type="ShapValues", thread_count=6)[:, :-1]
     mean_abs = np.mean(np.abs(shap_vals), axis=0)
 
     rows = []
@@ -149,6 +191,7 @@ def main() -> None:
         })
 
     df_shap = pd.DataFrame(rows).sort_values("mean_abs_shap", ascending=False).reset_index(drop=True)
+    plot_beeswarm(shap_vals, X_ev, tab_cols, df_shap["feature"].head(10).tolist())
     out_csv = METRICS_DIR / "stage2_m4_oot_shap_top20.csv"
     df_shap.head(20).to_csv(out_csv, index=False)
     print(f"[SHAP] Top 12 features on OOT 2022-11:\n{df_shap.head(12)[['feature', 'mean_abs_shap', 'spearman_val_vs_shap']].to_string(index=False)}")
