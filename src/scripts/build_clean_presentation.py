@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "outputs/eda_insights_20261119"
 SLIDE_DIR = OUT_DIR / "slides_clean"
 SLIDE_DIR.mkdir(parents=True, exist_ok=True)
-PDF_PATH = ROOT / "MBD_MINI_DEEP_INSIGHTS_DECK.pdf"
+PDF_PATH = ROOT / "presentations" / "MBD_MINI_DEEP_INSIGHTS_DECK.pdf"
 
 # Palette matched to the user's reference template
 NAVY = "#0f294a"

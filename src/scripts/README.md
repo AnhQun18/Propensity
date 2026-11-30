@@ -16,7 +16,7 @@
 - `complete_eda_figures_moscow.py`, `extend_eda_monthly_features.py`: tạo hồ sơ hàng tháng `event_type_monthly_profiles.parquet` và `geohash_4_monthly_profiles.parquet` (Slides F–G).
 - `audit_insights_checklist.py`: đối soát raw, tạo `segment_cards.csv` và `monthly_segment_cards.csv` (Slide D).
 - `explore_geo_trx_deep.py`: tính toán kiểm định `event_type` mới/đa dạng, `trx_surge_ratio`, `geohash_4` mobility, tương quan Spearman (`r = 0,02`) và ma trận `TRX × GEO` (Slides B, F, G).
-- `build_clean_presentation.py`: xuất 8 slide PNG và file `MBD_MINI_DEEP_INSIGHTS_DECK.pdf` tại thư mục gốc.
+- `build_clean_presentation.py`: xuất 8 slide PNG và file `presentations/MBD_MINI_DEEP_INSIGHTS_DECK.pdf`.
 
 ## Notebook, Chuẩn bị dữ liệu & Baseline
 - `build_report_notebooks.py`: sinh lại 5 notebook báo cáo (`01`–`05`).

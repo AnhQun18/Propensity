@@ -25,7 +25,7 @@ FIG_DIR = REPO_ROOT / "outputs" / "h3_wide_rolling" / "figures_deck"
 SHAP_CHART = REPO_ROOT / "outputs" / "h3_propensity" / "figures" / "pres_03_m4_shap_beeswarm.png"
 RESULT_DIR = REPO_ROOT / "outputs" / "h3_wide_rolling" / "parallel_test"
 OUT_HTML = REPO_ROOT / "outputs" / "h3_wide_rolling" / "H3_WIDE_ROLLING_PRESENTATION.html"
-OUT_PDF = REPO_ROOT / "H3_WIDE_ROLLING_PRESENTATION.pdf"
+OUT_PDF = REPO_ROOT / "presentations" / "H3_WIDE_ROLLING_PRESENTATION.pdf"
 
 EDGE_CANDIDATES = [
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
