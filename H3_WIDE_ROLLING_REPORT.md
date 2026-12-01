@@ -15,6 +15,14 @@ Lượt chạy `45b6100b68dd2614e370` dùng cùng cấu hình khóa `328fd0e3603
 | 2022-11 | CatBoost thô rộng (bỏ DIALOG) | 0,08279 | 17,35% | 8,001× | 0,76194 | 0,09499 | 0,02061 |
 | 2022-11 | Mô hình chốt (bỏ DIALOG) | 0,08345 | 17,05% | 7,863× | 0,76572 | 0,09479 | 0,02060 |
 
+### Phạm vi của cấu hình khóa
+
+Cấu hình khóa xác định nhóm biến ứng viên, quy tắc lọc, `K` và siêu tham số. Mỗi kỳ và mỗi fold vẫn xác định lại danh sách cột từ tập train. Notebook loại các cột thiếu trên 99,95%, cột không có biến thiên và cột trùng chính xác. Với cấu hình có `K`, notebook xếp hạng các cột còn lại trên tập train của lượt fit và giữ tối đa `K` cột. Các cột `raw_prior_*` có thể thay đổi mức độ quan sát theo độ dài lịch sử. Các cặp `src×dst` trong notebook dùng danh sách trường mã định trước để tính thống kê, nên không có cơ sở quy chênh lệch số cột cho từ điển cặp học trên train.
+
+Trong hai lượt Locked Test ở trên, trung vị số cột qua 5 fold lần lượt là **233 và 237** cho CatboostB, **320 và 324** cho CatboostV2. Mốc **190** của CatboostB trên Val 05–07 là thống kê gộp qua các lượt fit. Hai mốc **280 và 302** ở phần lịch sử lần lượt là Full khi xác nhận trên Val 05–07 và Full khi sàng lọc riêng Val 07 cho nhóm `geo + trx`. Chênh lệch giữa các kỳ có thể phản ánh cả dữ liệu train và danh sách cột sau lọc. Mỗi bước lọc và xếp hạng được thực hiện trên train của fold.
+
+Để đo riêng ảnh hưởng của dữ liệu train, có thể chạy thêm một thử nghiệm với danh sách tên cột khóa trên Validation trước khi mở tập đánh giá. Chọn cột theo độ ổn định giữa các mốc Val và seed, sau đó dùng đúng thứ tự cột ở mọi lượt fit của từng cấu hình. Với CatBoost, giữ các cột chưa có dữ liệu ở mốc sớm dưới dạng `NaN` và bỏ bước lọc lại sau khi khóa. Khi đó số biến sẽ cố định qua các kỳ và fold **trong từng cấu hình**. Các cấu hình dùng nhóm biến khác nhau vẫn có thể có số cột khác nhau. Nếu báo cáo điểm của chính các mốc Val dùng để chọn danh sách, cần ghi đó là kết quả phát triển hoặc dùng một tập Validation riêng để đánh giá.
+
 ### Chọn nhóm biến và K trên Val
 
 TRX nâng cao và tương tác qua cổng Val 07. Purchase, GEO, DIALOG recency, embedding chiếu ngẫu nhiên và DIALOG PCA bị loại. K=100 và Full qua vòng sàng lọc. Khi xác nhận trên Val 05–07 với 400 cây, **Full đạt PR-AUC 0,07935 và Lift@1% 4,816×**, so với **0,07834 và 4,622×** ở K=100, và **0,07770 và 4,676×** ở đối chứng Thô Rộng.
