@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SPEC_JSON = REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json"
+DEFAULT_SPEC_JSON = REPO_ROOT / "src" / "configs" / "baseline_v2_evaluation_spec.json"
 DEFAULT_SPEC_MD = REPO_ROOT / "docs" / "BASELINE_V2_FROZEN_SPEC.md"
 
 DERIVED_COLUMN_TRANSFORMS: dict[str, tuple[str, float]] = {

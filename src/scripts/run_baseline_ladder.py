@@ -594,7 +594,10 @@ def main():
     metrics_dir = OUT_DIR / "metrics"
     metrics_dir.mkdir(parents=True, exist_ok=True)
 
-    contract = load_dataset_contract(REPO_ROOT / "processed")
+    processed_dir = REPO_ROOT / "data" / "processed"
+    if not processed_dir.exists():
+        processed_dir = REPO_ROOT / "processed"
+    contract = load_dataset_contract(processed_dir)
     feature_sets = get_feature_sets(contract.schema)
 
     enriched_path = OUT_DIR / "enriched_panel.parquet"

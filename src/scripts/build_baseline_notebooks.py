@@ -103,7 +103,7 @@ import pandas as pd
 import numpy as np
 
 REPO_ROOT = Path.cwd().resolve()
-if not (REPO_ROOT / "processed").exists():
+if not (REPO_ROOT / "pyproject.toml").exists():
     REPO_ROOT = REPO_ROOT.parent
 
 RUN_DIR = REPO_ROOT / "{run_rel}"
@@ -376,7 +376,7 @@ from IPython.display import display, Image
 import pandas as pd
 
 REPO_ROOT = Path.cwd().resolve()
-if not (REPO_ROOT / "processed").exists():
+if not (REPO_ROOT / "pyproject.toml").exists():
     REPO_ROOT = REPO_ROOT.parent
 
 RUN_DIR = REPO_ROOT / "{run_rel}"

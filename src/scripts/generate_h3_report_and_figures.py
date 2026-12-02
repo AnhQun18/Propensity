@@ -15,7 +15,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[2]
 METRICS_DIR = REPO_ROOT / "outputs" / "h3_propensity" / "metrics"
 FIG_DIR = REPO_ROOT / "outputs" / "h3_propensity" / "figures"
-REPORT_PATH = REPO_ROOT / "H3_PROPENSITY_REPORT.md"
+REPORT_PATH = REPO_ROOT / "docs" / "reports" / "H3_PROPENSITY_REPORT.md"
 
 
 def make_figures() -> list[str]:

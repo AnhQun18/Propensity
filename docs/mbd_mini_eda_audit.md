@@ -59,7 +59,7 @@ khớp chính xác với tổng hợp mới. Cache SQL mới nằm ở
 có mask null. Lần chạy lại cuối dùng lại toàn bộ truy vấn đã lưu; raw vẫn
 cần tồn tại để kiểm kê shard và xuất mẫu. Cache được giữ cục bộ, không push.
 
-Tái lập: [mbd_eda_review.md](mbd_eda_review.md). Bản export cơ bản cũ và cache
+Báo cáo kết quả nằm tại [mbd_mini_eda/report.md](mbd_mini_eda/report.md). Bản export cơ bản cũ và cache
 quét năm 2022 vẫn giữ trên máy; các hình log, biểu đồ tỷ lệ dạng cột và ZIP
 trùng nguồn được bỏ khỏi bản cuối.
 

@@ -26,12 +26,6 @@ hoặc tỷ lệ nhãn hiếm. Không dùng tầng toàn lịch sử để lấy
 cutoff quá khứ. Chẩn đoán mẫu và mọi thống kê chính trên toàn bộ raw nằm trong
 [báo cáo EDA](../docs/mbd_mini_eda/report.md).
 
-Tái tạo từ raw đã giải nén:
-
-```powershell
-.\.venv\Scripts\python.exe -u -X utf8 src/review_mbd_eda.py --sample-size 1000 --seed 42
-```
-
 Đọc một bảng (các mã nguyên có null nên giữ dtype nullable):
 
 ```python

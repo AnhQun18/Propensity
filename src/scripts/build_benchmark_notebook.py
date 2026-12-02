@@ -90,7 +90,7 @@ plt.rcParams.update({
 })
 
 REPO_ROOT = Path.cwd().resolve()
-if not (REPO_ROOT / "processed").exists():
+if not (REPO_ROOT / "pyproject.toml").exists():
     REPO_ROOT = REPO_ROOT.parent
 
 RUN_DIR = REPO_ROOT / "outputs" / "baseline_ladder_v1"

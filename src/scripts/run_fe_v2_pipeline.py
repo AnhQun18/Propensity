@@ -789,7 +789,10 @@ def main() -> None:
     seed = int(args.seed)
     print(f"[FE-v2] Runtime hardware: USE_GPU={USE_GPU} | Single Seed={seed}", flush=True)
 
-    spec = load_spec(REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json")
+    spec_path = REPO_ROOT / "src" / "configs" / "baseline_v2_evaluation_spec.json"
+    if not spec_path.exists():
+        spec_path = REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json"
+    spec = load_spec(spec_path)
     panel = pd.read_parquet(CANDIDATES_PATH)
     ensure_protB_pca_cache(spec, panel[["client_id", "fold", "month"]])
 

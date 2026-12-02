@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 FIG_DIR = REPO_ROOT / "outputs" / "h3_wide_rolling" / "figures_deck"
 SHAP_CHART = REPO_ROOT / "outputs" / "h3_propensity" / "figures" / "pres_03_m4_shap_beeswarm.png"
 RESULT_DIR = REPO_ROOT / "outputs" / "h3_wide_rolling" / "parallel_test"
-OUT_PPTX = REPO_ROOT / "H3_WIDE_ROLLING_PRESENTATION_CANVA.pptx"
+OUT_PPTX = REPO_ROOT / "presentations" / "H3_WIDE_ROLLING_PRESENTATION_CANVA.pptx"
 
 FONT_MAIN = "Segoe UI"
 

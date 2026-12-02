@@ -47,7 +47,7 @@ from propensity_model.metrics import (
     deterministic_tie_hash,
 )
 
-SPEC_JSON_PATH = REPO_ROOT / "configs" / "fe_v1_evaluation_spec.json"
+SPEC_JSON_PATH = REPO_ROOT / "src" / "configs" / "fe_v1_evaluation_spec.json"
 SPEC_MD_PATH = REPO_ROOT / "docs" / "FE_V1_FROZEN_SPEC.md"
 
 MOSCOW_DIR = REPO_ROOT / "outputs" / "baseline_moscow_v1"

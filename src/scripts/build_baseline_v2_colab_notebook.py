@@ -28,7 +28,7 @@ def build_colab_notebook() -> Path:
         _md("""
 # 11. Baseline v2 — Giao thức Rolling theo tháng × Tách khách (`Protocol B`) trên Google Colab
 
-Notebook chạy trọn vẹn **Baseline v2** theo đặc tả đóng băng [`configs/baseline_v2_evaluation_spec.json`](../configs/baseline_v2_evaluation_spec.json) và [`docs/BASELINE_V2_FROZEN_SPEC.md`](../docs/BASELINE_V2_FROZEN_SPEC.md):
+Notebook chạy trọn vẹn **Baseline v2** theo đặc tả đóng băng [`src/configs/baseline_v2_evaluation_spec.json`](../src/configs/baseline_v2_evaluation_spec.json) và [`docs/BASELINE_V2_FROZEN_SPEC.md`](../docs/BASELINE_V2_FROZEN_SPEC.md):
 - **Giao thức chính (`Protocol B`):** Huấn luyện lại hàng tháng (`2022-04 .. m-1`) trên `fold != k`, chấm điểm khách hàng mới ở tháng `m` (`fold == k`), ngân sách chiến dịch `K = ceil(1% × N_month) ~ 1.003` cuộc gọi/tháng.
 - **Giao thức đối chiếu (`Protocol A`):** Flat OOC để đối chiếu trực tiếp với hệ Baseline v1 cũ (vẫn giữ nguyên các kết quả cũ).
 - **6 Mốc Baseline v2:** `L0_base_rate`, `L2_rule_trx_rfm`, `B_logreg_T`, `B_logreg_TGD`, `B_catboost_TGD_tuned`, `L1_rule_target_lag` *(chỉ tham chiếu — kèm cảnh báo độ trễ nhãn)*.
@@ -59,9 +59,9 @@ print("Environment ready | IN_COLAB =", IN_COLAB)
         _code("""
 # Chỉnh đường dẫn REPO_DIR / PANEL_PATH / OUT_DIR theo vị trí thực tế trên Google Drive / Colab
 REPO_DIR = Path("/content/drive/MyDrive/propensity") if IN_COLAB else Path.cwd().resolve()
-if not (REPO_DIR / "configs" / "baseline_v2_evaluation_spec.json").exists():
+if not (REPO_DIR / "src" / "configs" / "baseline_v2_evaluation_spec.json").exists():
     for cand in [Path.cwd().resolve(), Path.cwd().resolve().parent, Path("/content/Propensity"), Path("/content/new propensity")]:
-        if (cand / "configs" / "baseline_v2_evaluation_spec.json").exists():
+        if (cand / "src" / "configs" / "baseline_v2_evaluation_spec.json").exists():
             REPO_DIR = cand
             break
 
@@ -87,10 +87,10 @@ import json
 import pyarrow.parquet as pq
 from baseline_v2.spec import load_spec, verify_or_create_freeze_lock
 
-spec = load_spec(REPO_DIR / "configs" / "baseline_v2_evaluation_spec.json")
+spec = load_spec(REPO_DIR / "src" / "configs" / "baseline_v2_evaluation_spec.json")
 lock = verify_or_create_freeze_lock(
     OUT_DIR,
-    spec_json_path=REPO_DIR / "configs" / "baseline_v2_evaluation_spec.json",
+    spec_json_path=REPO_DIR / "src" / "configs" / "baseline_v2_evaluation_spec.json",
     spec_md_path=REPO_DIR / "docs" / "BASELINE_V2_FROZEN_SPEC.md",
 )
 pf = pq.ParquetFile(PANEL_PATH)
@@ -111,7 +111,7 @@ val_manifest = run_baseline_v2(
     include_protocol_a=True,
     thread_count=-1,
     n_bootstrap_override=1000,
-    spec_json_path=REPO_DIR / "configs" / "baseline_v2_evaluation_spec.json",
+    spec_json_path=REPO_DIR / "src" / "configs" / "baseline_v2_evaluation_spec.json",
     spec_md_path=REPO_DIR / "docs" / "BASELINE_V2_FROZEN_SPEC.md",
 )
 print("Phase 1 (Val) done:", val_manifest["elapsed_seconds"], "s")
@@ -150,7 +150,7 @@ test_manifest = run_baseline_v2(
     include_protocol_a=True,
     thread_count=-1,
     n_bootstrap_override=1000,
-    spec_json_path=REPO_DIR / "configs" / "baseline_v2_evaluation_spec.json",
+    spec_json_path=REPO_DIR / "src" / "configs" / "baseline_v2_evaluation_spec.json",
     spec_md_path=REPO_DIR / "docs" / "BASELINE_V2_FROZEN_SPEC.md",
 )
 print("Phase 2 (Locked Test) done:", test_manifest["elapsed_seconds"], "s")

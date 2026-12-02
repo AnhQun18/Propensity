@@ -124,7 +124,10 @@ def run_extra_protocol_b_seeds(seeds: tuple[int, ...] = (42,)) -> None:
         print("[MultiSeed 2/2] Single-seed mode: skipping extra Protocol B seeds (using existing seed=42/142/242 predictions).", flush=True)
         return
     print(f"[MultiSeed 2/2] Running Protocol B B_catboost_TGD_tuned extra seeds={extra} ...", flush=True)
-    spec = load_spec(REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json")
+    spec_path = REPO_ROOT / "src" / "configs" / "baseline_v2_evaluation_spec.json"
+    if not spec_path.exists():
+        spec_path = REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json"
+    spec = load_spec(spec_path)
     tuned = json.loads((REPO_ROOT / "outputs" / "baseline_v2" / "tuned_catboost_config.json").read_text(encoding="utf-8"))
     fcols = list(spec["feature_sets"]["raw_TGD_14"])
     panel = pd.read_parquet(PANEL_PATH, columns=["client_id", "fold", "month", "y_any"] + fcols)

@@ -1,8 +1,8 @@
 # Chuẩn bị dữ liệu propensity any-product
 
 Quy trình hiện tại để đọc và chạy từng bước nằm tại
-[`notebooks/03_data_processing.ipynb`](../notebooks/03_data_processing.ipynb),
-viết ngày 10/11/2026, có bảng mục tiêu/cách làm/đầu ra cho 12 bước.
+[`notebooks/06_data_processing.ipynb`](../notebooks/06_data_processing.ipynb),
+viết ngày 10/11/2026 (trước đây đánh số `03_data_processing.ipynb`), có bảng mục tiêu/cách làm/đầu ra cho 12 bước.
 Notebook 03 là phiên bản hiện hành; notebook 02 đã xóa vì trùng quy trình.
 Notebook có đầy đủ mã xử lí và SQL, chia riêng cấu hình, nhãn, từng nguồn log,
 feature theo tháng và hoàn tất. Các cell định nghĩa đồng bộ với helper trong
@@ -214,10 +214,10 @@ Hai bộ output cục bộ ngày 10/11 đã được nâng cấp; không cần c
 
 ## Merge vào processed
 
-Mở [`04_merge_processed.ipynb`](../notebooks/04_merge_processed.ipynb) sau khi
-notebook 03 có manifest ready và schema v2. Notebook ghép dọc các partition đã
+Mở [`07_merge_processed.ipynb`](../notebooks/07_merge_processed.ipynb) sau khi
+notebook chuẩn bị dữ liệu có manifest ready và schema v2. Notebook ghép dọc các partition đã
 nối trx/geo/dialog/nhãn bằng khóa khách–tháng. Không join log raw hoặc sidecar
-nhiều dòng làm nhân bản khách. Ghi theo batch vào `processed/propensity.parquet`,
+nhiều dòng làm nhân bản khách. Ghi theo batch vào `data/processed/propensity.parquet` (hoặc `processed/`),
 kèm `manifest.json`, `feature_schema.json`, `protocol.json`; từ chối ghi đè.
 Giữ dòng chưa có nhãn và cờ eligibility; chỉ chọn whitelist predictor khi fit.
 Toàn bộ `/processed/` được Git ignore. Notebook nguồn giữ output trống; chưa chạy

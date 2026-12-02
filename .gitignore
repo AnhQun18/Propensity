@@ -16,6 +16,7 @@ __pycache__/
 !.env.example
 kaggle.json
 configs/*.local.json
+src/configs/*.local.json
 
 # Local build products.
 /build/
@@ -69,6 +70,8 @@ configs/*.local.json
 !/outputs/h3_propensity/metrics/*.json
 *.zip
 /.tmp/
+/.propensity-test-*/
+/tmp*/
 /.mbd-pdf-*/
 /.codex-remote-attachments/
 *.duckdb

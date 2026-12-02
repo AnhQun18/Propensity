@@ -335,7 +335,10 @@ def run_fe_v1_permutation_importance() -> None:
 def run_calendar_feature_test() -> None:
     """Group 3.4: Test adding calendar/holiday features to B_catboost_TGD_tuned under Protocol B."""
     print("=== Group 3.4: Calendar Feature Test for 2023-01 Anomaly (Protocol B) ===", flush=True)
-    spec = load_spec(REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json")
+    spec_path = REPO_ROOT / "src" / "configs" / "baseline_v2_evaluation_spec.json"
+    if not spec_path.exists():
+        spec_path = REPO_ROOT / "configs" / "baseline_v2_evaluation_spec.json"
+    spec = load_spec(spec_path)
     tuned = json.loads((REPO_ROOT / "outputs" / "baseline_v2" / "tuned_catboost_config.json").read_text(encoding="utf-8"))
     base_14 = list(spec["feature_sets"]["raw_TGD_14"])
 

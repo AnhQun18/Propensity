@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "new-propensity"
-version = "0.2.1"
+version = "0.3.0"
 requires-python = ">=3.10"
-description = "Phân tích EDA và chuẩn bị dữ liệu MBD-mini."
+description = "EDA, chuẩn bị dữ liệu và mô hình hóa Propensity đa phương thức trên MBD-mini (H=1 & H=3/H=4 Wide Rolling)."
 readme = "README.md"
 dependencies = [
     "pandas>=2.2",
@@ -26,20 +26,36 @@ eda-advanced = "eda_advanced.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 include = [
+    "baseline_v2*",
+    "data_audit*",
     "data_io*",
     "data_profiler*",
-    "data_audit*",
     "eda_advanced*",
     "eda_report*",
+    "h3_pipeline*",
     "mbd_mini_eda*",
     "propensity_data*",
     "propensity_model*",
 ]
+exclude = [
+    "configs*",
+    "scripts*",
+    "tests*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests"]
 
 [project.optional-dependencies]
 duckdb = ["duckdb>=2.0,<3; python_version >= '3.11'"]
 excel = ["openpyxl>=3.1"]
 stats = ["scipy>=1.10", "scikit-learn>=1.7,<2"]
+plots = ["matplotlib>=3.10"]
+presentation = [
+    "matplotlib>=3.10",
+    "pillow>=10.0",
+    "python-pptx>=1.0",
+]
 eda = [
     "duckdb>=2.0,<3; python_version >= '3.11'",
     "matplotlib>=3.10",
@@ -49,7 +65,6 @@ eda = [
     "nbformat>=5.0",
     "nbclient>=0.10",
 ]
-plots = ["matplotlib>=3.10"]
 supplement = ["duckdb>=2.0,<3; python_version >= '3.11'"]
 prepare = ["duckdb>=2.0,<3; python_version >= '3.11'"]
 dev = ["build>=1.0"]
@@ -63,6 +78,7 @@ model = [
     "lightgbm>=4.5",
     "xgboost>=3.0",
     "scikit-learn>=1.7,<2",
+    "scipy>=1.10",
     "duckdb>=2.0,<3; python_version >= '3.11'",
     "joblib>=1.4",
     "psutil>=6.0",
@@ -74,7 +90,14 @@ all = [
     "scipy>=1.10",
     "scikit-learn>=1.7,<2",
     "openpyxl>=3.1",
+    "pillow>=10.0",
+    "python-pptx>=1.0",
     "ipykernel>=6.0",
     "nbformat>=5.0",
     "nbclient>=0.10",
+    "catboost>=1.2",
+    "lightgbm>=4.5",
+    "xgboost>=3.0",
+    "joblib>=1.4",
+    "psutil>=6.0",
 ]

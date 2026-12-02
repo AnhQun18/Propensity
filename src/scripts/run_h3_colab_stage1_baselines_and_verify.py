@@ -327,7 +327,10 @@ def main() -> None:
 
     t_all = time.perf_counter()
     work_dir = args.work_dir.resolve()
-    spec = load_h3_spec(work_dir / "configs" / "h3_propensity_spec.json")
+    spec_path = work_dir / "src" / "configs" / "h3_propensity_spec.json"
+    if not spec_path.exists():
+        spec_path = work_dir / "configs" / "h3_propensity_spec.json"
+    spec = load_h3_spec(spec_path)
     out_dir = work_dir / "outputs" / "h3_propensity" / "stage1"
     out_dir.mkdir(parents=True, exist_ok=True)
 
