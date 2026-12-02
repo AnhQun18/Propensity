@@ -134,27 +134,26 @@ def build_deck():
     # Subtle vertical divider
     bg.plot([0.44, 0.44], [0.22, 0.77], color="#e2e8f0", linewidth=1.5)
 
-    # Right chart: Breakdown of TRX=0 (84,670 rows) + Pre-cutoff observable signals
+    # Right chart: Breakdown of TRX=0 (84,670 rows) strictly before cutoff (< T)
     ax2 = fig.add_axes([0.63, 0.25, 0.31, 0.49])
     style_clean_ax(ax2, "Bóc tách bên trong nhóm '0 Giao dịch' (84.670 dòng)")
     groups_z = [
-        "Ngủ đông thực sự\n(85,4% nhóm 0 TRX · 72.304 dòng)",
-        "Có vị trí GEO ≥4 vùng trước cutoff\n(23,5% nhóm 0 TRX · 19.889 dòng)",
-        "Kích hoạt TRX mới (chưa DIALOG)\n(11,2% nhóm 0 TRX · 9.476 dòng)",
+        "Chưa có log nào trước cutoff\n(38,7% nhóm 0 TRX · 32.792 dòng)",
+        "Chỉ có GEO hoặc DIALOG cũ (< T)\n(57,9% nhóm 0 TRX · 48.988 dòng)",
         "Có Hội thoại tháng trước (trước cutoff)\n(3,4% nhóm 0 TRX · 2.890 dòng)"
     ]
-    rates_z = [0.56, 1.66, 5.45, 9.41]
-    shares_z = ["85,4% nhóm", "23,5% nhóm", "11,2% nhóm", "3,4% nhóm"]
-    cols_z = [SLATE_LIGHT, BLUE_MID, TEAL, ORANGE]
-    bars2 = ax2.barh(range(4), rates_z, color=cols_z, height=0.50)
+    rates_z = [0.96, 1.23, 9.41]
+    shares_z = ["38,7% nhóm", "57,9% nhóm", "3,4% nhóm"]
+    cols_z = [AMBER, BLUE_MID, ORANGE]
+    bars2 = ax2.barh(range(3), rates_z, color=cols_z, height=0.42)
     ax2.axvline(1.14, color=SLATE_MID, linestyle="--", linewidth=1.3)
     for b, val, sh in zip(bars2, rates_z, shares_z):
         ax2.text(
-            val + 0.22, b.get_y() + b.get_height() / 2,
-            f"{val:.2f}%  ({sh})",
+            val + 0.24, b.get_y() + b.get_height() / 2,
+            f"{val:.2f}%  ({sh})".replace(".", ","),
             va="center", ha="left", fontsize=10.8, fontweight="bold", color=NAVY
         )
-    ax2.set_yticks(range(4))
+    ax2.set_yticks(range(3))
     ax2.set_yticklabels(groups_z, fontsize=9.8, fontweight="bold")
     ax2.set_xlim(0, 13.5)
     ax2.set_xlabel("Tỷ lệ mua tháng tới (%)", fontsize=11, color=SLATE_DARK)
@@ -162,8 +161,8 @@ def build_deck():
 
     add_bottom_pill(
         bg,
-        "85,4% nhóm '0 giao dịch' là khách ngủ đông (chỉ mua 0,56%); 14,6% còn lại (3,4% có Hội thoại + 11,2% kích hoạt TRX) tạo ra 66,2% lượt mua.",
-        "Trước mốc dự báo, dùng cờ Hội thoại tháng trước (chiếm 3,4% · mua 9,41%) và Vị trí GEO ≥4 vùng (chiếm 23,5% · mua 1,66%) để tách khách tiềm năng."
+        "3,4% nhóm '0 TRX' có DIALOG T−1 mua 9,41% (22,9% lượt mua); 96,6% không DIALOG T−1 chỉ mua 1,12% (< nền 1,14%).",
+        "Trong phần không DIALOG T−1: nhóm chỉ có GEO hoặc DIALOG cũ (< T) đạt 1,23% (57,9%); chưa có log nào đạt 0,96% (38,7%)."
     )
     slides.append(fig)
 
@@ -616,7 +615,7 @@ def build_deck():
 
     table_rows = [
         ("1. Cơ chế chữ U\n& Nhóm '0 TRX'",
-         "• 85,4% nhóm 0 TRX (72.304 dòng) chỉ mua 0,56%;\n  14,6% còn lại (3,4% có DIALOG + 11,2% mới có TRX) tạo 66,2% ca mua.\n• Ở 0 TRX: ≥1 DIALOG ở T−1 mua 9,41%; ≥4 vùng GEO mua 1,66%.",
+         "• 3,4% có DIALOG T−1 (2.890) mua 9,41%;\n  96,6% không DIALOG T−1 chỉ mua 1,12%.\n• Không DIALOG: GEO/log cũ 1,23% · 0 log 0,96%.",
          "• Giữ cờ riêng cho trạng thái '0 TRX' (không ép đơn điệu).\n• Tạo biến tương tác: (TRX = 0) × (DIALOG ở T−1) và\n  (TRX = 0) × (Số vùng geohash_4 hoạt động)."),
         ("2. Tần suất TRX/tháng\n× Số tháng lịch sử",
          "• Tần suất TRX/tháng tăng (≤2 → >25) nâng tỷ lệ mua 0,21% → 2,44%.\n• Cùng một tần suất TRX/tháng, nhóm 1–6 tháng vẫn mua cao gấp\n  2,0–4,1× nhóm ≥13 tháng. Tỷ số TRX(T−1)/TB >1,5× mua 1,88%.",

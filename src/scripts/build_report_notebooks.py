@@ -404,6 +404,8 @@ df["g4_unique_prev"] = g["g4_unique_cells"].shift(1).fillna(0)
 df["g4_new_prev"] = g["g4_new_cells"].shift(1).fillna(0)
 
 df["trx_hist"] = g["trx_events"].cumsum() - df["trx_events"].fillna(0)
+df["geo_hist"] = g["geo_events"].cumsum() - df["geo_events"].fillna(0)
+df["dlg_hist"] = g["dialog_events"].cumsum() - df["dialog_events"].fillna(0)
 df["trx_active_months_hist"] = g["trx_events"].transform(lambda s: (s.fillna(0) > 0).cumsum()) - (df["trx_events"].fillna(0) > 0).astype(int)
 df["trx_cum_before_prev"] = df["trx_hist"] - df["trx_prev"]
 df["trx_months_before_prev"] = df["trx_active_months_hist"] - (df["trx_prev"] > 0).astype(int)
@@ -451,19 +453,26 @@ u_tbl["share_%"] = u_tbl["n"] / len(cohort) * 100
 u_tbl["lift_h1"] = u_tbl["rate_h1"] / BASE_H1
 display(u_tbl)
 
-# 2. Bóc tách bên trong 84.670 dòng có trx_hist == 0
+# 2. Bóc tách bên trong 84.670 dòng có trx_hist == 0 (chỉ dùng tín hiệu hợp lệ trước cutoff < T, không dùng trx_events tháng T)
 z0 = cohort[cohort["trx_hist"] == 0].copy()
 z0["sub_group"] = np.select(
-    [z0["dlg_prev"] > 0, (z0["dlg_prev"] == 0) & (z0["trx_events"] > 0)],
-    ["1. Có Hội thoại tháng trước (T-1)", "2. Kích hoạt TRX mới (chưa DIALOG)"],
-    default="3. Ngủ đông thực sự",
+    [
+        z0["dlg_prev"] > 0,
+        (z0["dlg_prev"] == 0) & ((z0["geo_hist"] > 0) | (z0["dlg_hist"] > 0)),
+    ],
+    [
+        "1. Có Hội thoại tháng trước (T-1)",
+        "2. Chỉ có GEO hoặc DIALOG cũ (< T)",
+    ],
+    default="3. Chưa có log nào trước cutoff (< T)",
 )
 z0_tbl = z0.groupby("sub_group").agg(
     n=("h1", "size"), buyers_h1=("h1", "sum"), rate_h1=("h1", "mean"), rate_h3=("h3", "mean")
 )
 z0_tbl["share_in_0trx_%"] = z0_tbl["n"] / len(z0) * 100
-z0_geo4 = z0[z0["g4_unique_prev"] >= 4]
-print(f"Chỉ báo phụ trước cutoff (GEO >= 4 vùng trong 0 TRX): n={len(z0_geo4):,} ({len(z0_geo4)/len(z0):.2%}), H1={z0_geo4['h1'].mean():.2%}, H3={z0_geo4['h3'].mean():.2%}")
+z0_tbl["buyer_share_in_0trx_%"] = z0_tbl["buyers_h1"] / z0["h1"].sum() * 100
+z0_no_dlg = z0[z0["dlg_prev"] == 0]
+print(f"Nhóm không DIALOG T-1 trong 0 TRX: n={len(z0_no_dlg):,} ({len(z0_no_dlg)/len(z0):.2%}), H1={z0_no_dlg['h1'].mean():.2%}")
 display(z0_tbl)
 """),
         md("## Slide B · Tách bạch Tần suất (`TRX/tháng`) × Số tháng lịch sử & Tỷ số `TRX(T-1) / TB trước đó`"),
