@@ -43,7 +43,6 @@ img { display: block; width: 100%; height: auto; }
     object-fit: contain;
     box-shadow: 0 20px 64px rgba(0, 0, 0, 0.58);
   }
-  .presentation.hud-hidden .deck-hud,
   .presentation.hud-hidden .nav-arrow {
     opacity: 0; pointer-events: none;
   }
@@ -59,44 +58,13 @@ img { display: block; width: 100%; height: auto; }
   display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transition: opacity .25s ease, transform .15s ease, background .15s ease;
-  opacity: 0.72;
+  opacity: 0.56;
 }
 .nav-arrow:hover:not(:disabled) { opacity: 1; background: rgba(13, 148, 136, 0.92); color: #fff; transform: translateY(-50%) scale(1.06); }
-.nav-arrow:disabled { opacity: 0.16; cursor: default; }
+.nav-arrow:disabled { opacity: 0.14; cursor: default; }
 .nav-prev { left: 16px; }
 .nav-next { right: 16px; }
 
-/* Bottom HUD Bar */
-.deck-hud {
-  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40;
-  display: flex; flex-direction: column; gap: 0;
-  width: min(920px, calc(100vw - 32px));
-  background: var(--hud-bg); border: 1px solid var(--hud-border);
-  border-radius: 14px; overflow: hidden;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-  transition: opacity .28s ease, transform .28s ease;
-}
-.progress-track {
-  width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08); cursor: pointer; position: relative;
-}
-.progress-fill {
-  height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--teal), var(--orange));
-  transition: width .2s ease;
-}
-.hud-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 14px; font-size: 13px;
-}
-.hud-left, .hud-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.hud-title {
-  color: #E2E8F0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 340px;
-}
-.hud-chap {
-  color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
-  background: rgba(45, 212, 191, 0.12); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-}
 .hud-btn {
   appearance: none; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06);
   color: #E2E8F0; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
@@ -104,9 +72,6 @@ img { display: block; width: 100%; height: auto; }
   transition: background .15s ease, border-color .15s ease;
 }
 .hud-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.26); }
-.hud-btn.active { background: rgba(13,148,136,0.35); border-color: var(--mint); color: #fff; }
-.hud-counter { font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; padding: 0 4px; font-size: 13px; }
-.kbd-hint { color: var(--muted); font-size: 11px; margin-left: 2px; }
 
 /* Overview Modal */
 .overlay-modal {
@@ -138,7 +103,7 @@ img { display: block; width: 100%; height: auto; }
 
 /* Notes Drawer */
 .notes-drawer {
-  position: fixed; right: 16px; bottom: 76px; z-index: 50;
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
   width: min(460px, calc(100vw - 32px)); max-height: 55vh;
   background: rgba(14, 25, 45, 0.95); border: 1px solid rgba(255,255,255,0.16);
   border-radius: 14px; display: none; flex-direction: column; overflow: hidden;
@@ -156,7 +121,6 @@ img { display: block; width: 100%; height: auto; }
 }
 
 @media (max-width: 760px) {
-  .hud-title, .hud-chap, .kbd-hint { display: none; }
   .nav-arrow { width: 36px; height: 36px; font-size: 17px; }
 }
 
@@ -164,7 +128,7 @@ img { display: block; width: 100%; height: auto; }
 @media print {
   :root { background: #fff; }
   body { background: #fff; }
-  .nav-arrow, .deck-hud, .overlay-modal, .notes-drawer, .part-title, details { display: none !important; }
+  .nav-arrow, .overlay-modal, .notes-drawer, .part-title, details { display: none !important; }
   section { display: block !important; break-inside: avoid; break-after: page; width: auto !important; height: auto !important; }
   article:last-child section:last-child { break-after: auto; }
   img { width: 13.333in !important; height: 7.5in !important; max-width: none !important; max-height: none !important; box-shadow: none !important; }
@@ -464,23 +428,6 @@ Khi xáo ngẫu nhiên nhãn trên Val 07/2022, mô hình không thể học đ�
 <button type="button" class="nav-arrow nav-prev" id="btn-prev" aria-label="Trang trước (Mũi tên trái)">&#8249;</button>
 <button type="button" class="nav-arrow nav-next" id="btn-next" aria-label="Trang sau (Mũi tên phải)">&#8250;</button>
 
-<div class="deck-hud" id="deck-hud" role="region" aria-label="Điều khiển trình chiếu">
-  <div class="progress-track" id="progress-track" title="Nhấp để nhảy nhanh đến trang"><div class="progress-fill" id="progress-fill"></div></div>
-  <div class="hud-row">
-    <div class="hud-left">
-      <button type="button" class="hud-btn" id="btn-overview" title="Mục lục tất cả trang (Phím G)">&#9776; Mục lục <span class="kbd-hint">G</span></button>
-      <span class="hud-chap" id="hud-chap">Trang bìa</span>
-      <span class="hud-title" id="hud-title">Dự Đoán Xu Hướng Mua Hàng Đa Phương Thức</span>
-    </div>
-    <div class="hud-right">
-      <span class="hud-counter" id="hud-counter">1 / 29</span>
-      <button type="button" class="hud-btn" id="btn-notes" title="Xem nội dung chữ của trang (Phím N)">Văn bản <span class="kbd-hint">N</span></button>
-      <button type="button" class="hud-btn" id="btn-print" title="In hoặc Lưu PDF (Ctrl+P)">PDF</button>
-      <button type="button" class="hud-btn" id="btn-fs" title="Toàn màn hình (Phím F)">&#x26F6; <span class="kbd-hint">F</span></button>
-    </div>
-  </div>
-</div>
-
 <div class="notes-drawer" id="notes-drawer" role="dialog" aria-label="Nội dung văn bản trang hiện tại">
   <div class="notes-head">
     <span id="notes-heading">Văn bản trang 1 / 29</span>
@@ -493,7 +440,7 @@ Khi xáo ngẫu nhiên nhãn trên Val 07/2022, mô hình không thể học đ�
   <div class="modal-head">
     <h2>Mục lục trình bày &middot; 29 trang</h2>
     <div style="display:flex; align-items:center; gap:12px;">
-      <span style="font-size:12.5px; color:#94A3B8;">Phím tắt: &larr; &rarr; / Space chuyển trang &middot; G mục lục &middot; N văn bản &middot; F toàn màn hình &middot; H ẩn thanh điều khiển</span>
+      <span style="font-size:12.5px; color:#94A3B8;">Phím tắt: &larr; &rarr; / Space chuyển trang &middot; G mục lục &middot; N văn bản &middot; F toàn màn hình &middot; H ẩn mũi tên</span>
       <button type="button" class="hud-btn" id="btn-close-overview">Đóng (Esc)</button>
     </div>
   </div>
@@ -502,20 +449,10 @@ Khi xáo ngẫu nhiên nhãn trên Val 07/2022, mô hình không thể học đ�
 
 <script>
 const slides = [...document.querySelectorAll('main article > section')];
-const hud = document.getElementById('deck-hud');
 const btnPrev = document.getElementById('btn-prev');
 const btnNext = document.getElementById('btn-next');
-const btnOverview = document.getElementById('btn-overview');
 const btnCloseOverview = document.getElementById('btn-close-overview');
-const btnNotes = document.getElementById('btn-notes');
 const btnCloseNotes = document.getElementById('btn-close-notes');
-const btnPrint = document.getElementById('btn-print');
-const btnFs = document.getElementById('btn-fs');
-const hudChap = document.getElementById('hud-chap');
-const hudTitle = document.getElementById('hud-title');
-const hudCounter = document.getElementById('hud-counter');
-const progressTrack = document.getElementById('progress-track');
-const progressFill = document.getElementById('progress-fill');
 const overviewModal = document.getElementById('overview-modal');
 const overviewBody = document.getElementById('overview-body');
 const notesDrawer = document.getElementById('notes-drawer');
@@ -526,14 +463,6 @@ const legacyHashAliases = {
   'slide-checks-summary': 'slide-17',
   'slide-catboost-compare': 'slide-21',
   'slide-dialog-oot': 'slide-22',
-};
-
-const chapterNames = {
-  'cover': 'Trang bìa',
-  'understanding-data': '01 · Hiểu dữ liệu',
-  'deep-insights': '02 · Phát hiện chuyên sâu',
-  'h3-wide-rolling': '03 · Mô hình H=3',
-  'appendix': 'Phụ lục',
 };
 
 let current = -1;
@@ -557,12 +486,6 @@ function showSlide(index) {
   const active = slides[current];
   active.classList.add('current-slide');
 
-  const artId = active.closest('article')?.id || 'cover';
-  const title = active.dataset.title || '';
-  hudChap.textContent = chapterNames[artId] || artId;
-  hudTitle.textContent = title;
-  hudCounter.textContent = `${current + 1} / ${slides.length}`;
-  progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
   btnPrev.disabled = current === 0;
   btnNext.disabled = current === slides.length - 1;
 
@@ -633,7 +556,6 @@ function toggleOverview(force) {
   const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
   if (open) buildOverview();
   overviewModal.classList.toggle('open', open);
-  btnOverview.classList.toggle('active', open);
   if (open) {
     toggleNotes(false);
     document.documentElement.classList.remove('hud-hidden');
@@ -644,7 +566,6 @@ function toggleOverview(force) {
 function toggleNotes(force) {
   const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
   notesDrawer.classList.toggle('open', open);
-  btnNotes.classList.toggle('active', open);
   if (open) document.documentElement.classList.remove('hud-hidden');
   wakeHud();
 }
@@ -661,27 +582,16 @@ function wakeHud() {
   clearTimeout(idleTimer);
   if (overviewModal.classList.contains('open') || notesDrawer.classList.contains('open')) return;
   idleTimer = setTimeout(() => {
-    if (!hud.matches(':hover') && !overviewModal.classList.contains('open') && !notesDrawer.classList.contains('open')) {
+    if (!btnPrev.matches(':hover') && !btnNext.matches(':hover') && !overviewModal.classList.contains('open') && !notesDrawer.classList.contains('open')) {
       document.documentElement.classList.add('hud-hidden');
     }
-  }, 2800);
+  }, 2400);
 }
 
 btnPrev.addEventListener('click', () => moveSlide(-1));
 btnNext.addEventListener('click', () => moveSlide(1));
-btnOverview.addEventListener('click', () => toggleOverview());
 btnCloseOverview.addEventListener('click', () => toggleOverview(false));
-btnNotes.addEventListener('click', () => toggleNotes());
 btnCloseNotes.addEventListener('click', () => toggleNotes(false));
-btnPrint.addEventListener('click', () => window.print());
-btnFs.addEventListener('click', toggleFullscreen);
-
-progressTrack.addEventListener('click', e => {
-  const rect = progressTrack.getBoundingClientRect();
-  const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-  const idx = Math.min(slides.length - 1, Math.floor(ratio * slides.length));
-  goToSlide(idx);
-});
 
 document.addEventListener('mousemove', wakeHud, { passive: true });
 document.addEventListener('touchstart', wakeHud, { passive: true });
