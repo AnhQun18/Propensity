@@ -1803,22 +1803,48 @@ Mốc tỷ lệ mua 0,00938 1,07× —
 LightGBM-b  dùng cấu hình 400 cây, 31 lá, learning rate 0,05 và λ L2 = 5.
 Notebook 16  · Bước 2 · cấu hình và giao thức · Kết quả đã báo cáo trên  main ba10760</p></details>
 </section>
-<section id="slide-18" aria-label="Trang 19" data-slide="19" data-title="Bốn nhóm biến được thử cho LightGBM-u">
+<section id="slide-18" aria-label="Trang 19" data-slide="19" data-title="Bốn nhóm biến nâng cấp (U1–U4) cho Model Update">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · PHÁT TRIỂN BIẾN</p><h2>Bốn nhóm biến được thử cho LightGBM-u</h2><p class="h1-deck">Các nhóm được thêm lần lượt trên Val-Screen 07–09/2022 bằng cùng cấu hình LightGBM-b.</p></header>
+<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · PHÁT TRIỂN BIẾN</p><h2>Bốn nhóm biến nâng cấp thử nghiệm cho LightGBM-u (348 biến)</h2></header>
 <div class="h1-body">
-<div class="h1-grid"><div class="h1-card"><h3>U1 · Lịch sử theo sản phẩm</h3><p>Tách p1–p4, tỷ lệ mua, đồng mua, thứ tự mua và độ đa dạng.</p></div><div class="h1-card"><h3>U2 · Cửa sổ ngắn và thâm niên</h3><p>Cửa sổ 7, 14 và 60 ngày, thâm niên TRX và các khoảng ngừng giao dịch.</p></div><div class="h1-card"><h3>U2 · Độ gần của DIALOG</h3><p>Độ gần, tương tác tháng trước và trọng số giảm theo thời gian.</p></div><div class="h1-card"><h3>U3 · TRX nâng cao</h3><p>Entropy, giao dịch mới, khoảng nghỉ và giao dịch ngoại tệ.</p></div><div class="h1-card"><h3>U3 · Tương tác đa nguồn</h3><p>Tương tác TRX × DIALOG và nhận diện khách chưa phát sinh log.</p></div><div class="h1-card"><h3>U4 · Ngữ nghĩa DIALOG</h3><p>Embedding 768 chiều. Chuẩn hóa và fit PCA trên tập huấn luyện của từng tháng.</p></div></div>
+<table class="baseline-table" aria-label="Phân nhóm 348 biến nâng cấp U1-U4" style="position:static;width:100%;margin:0;">
+<colgroup><col style="width:19%"><col style="width:6%"><col style="width:30%"><col style="width:45%"></colgroup>
+<thead>
+<tr><th scope="col">Nhóm biến</th><th scope="col">SL</th><th scope="col">Xoay quanh tín hiệu gì?</th><th scope="col">Cách tính cốt lõi &amp; Kết quả Gate 4A (<code>07–09</code>)</th></tr>
+</thead>
+<tbody>
+<tr class="baseline-priors">
+<th scope="row">U1 · Prior p1..p4</th><td><strong>72</strong></td>
+<td><strong>Chi tiết lịch sử mua từng sản phẩm</strong> (<code>target_1..4</code>).</td>
+<td>Tách <code>p1..p4</code> (<code>lag1..3</code>, <code>1m..6m</code>, <code>rate</code>, <code>purchase_span</code>), đồng mua <code>co_buy</code> &amp; thứ tự mua.<br><strong>Qua Gate 4A:</strong> <code>+0,00290</code> PR-AUC (<code>p = 0,002</code>)</td>
+</tr>
+<tr class="baseline-dialog">
+<th scope="row">U2 · Ngắn &amp; Tenure</th><td><strong>114</strong></td>
+<td><strong>Cửa sổ ngắn, thâm niên &amp; độ gần DIALOG</strong>.</td>
+<td>Cửa sổ <code>7d, 14d, 60d</code>; <code>tenure</code> (<code>cap365</code>, <code>dormant_gap</code>); <code>u2_dlg_*_recency</code> &amp; <code>exp_decay</code>.<br><strong>Qua Gate 4A:</strong> <code>+0,00519</code> PR-AUC (<code>p = 0,000</code>)</td>
+</tr>
+<tr>
+<th scope="row">U3 · Hành vi EDA</th><td><strong>132</strong></td>
+<td>Phi tuyến hành vi &amp; tương tác đa nguồn.</td>
+<td><code>trx_regime</code>, ngoại tệ, entropy &amp; <code>top_share</code>, <code>novelty 30d</code>, <code>gap/burst</code>, <code>silent_trx × dialog</code>.<br><em>Không qua Gate 4A (<code>p = 0,140</code>)</em></td>
+</tr>
+<tr>
+<th scope="row">U4 · Embedding</th><td><strong>30</strong></td>
+<td>Ngữ nghĩa <code>DIALOG Embedding 768d</code>.</td>
+<td>Norm, <code>within_std</code>, <code>l2_drift</code>, <code>cos</code> và <code>StandardScaler + PCA (16+8)</code> fit trên train.<br><em>Không qua Gate 4A (<code>p = 0,906</code>)</em></td>
+</tr>
+</tbody>
+</table>
 </div>
-<footer><p class="h1-insight">Bản kết quả trên main ghi nhận <strong>U1 và U2 qua sàng lọc</strong>. LightGBM-u được chọn từ nhóm base + U1 + U2.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 1 và 4A · Kết quả đã báo cáo trên <a href="https://github.com/AnhQun18/Propensity/blob/ba107602511eea0fdfcb9b9d7ed29f5d3823d5fa/presentations/All%20MBD%20mini.html" target="_blank" rel="noopener">main ba10760</a></small></footer>
 </div>
 </div>
 <details><summary>Văn bản trang 19 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · PHÁT TRIỂN BIẾN
-Bốn nhóm biến được thử cho LightGBM-u
-Các nhóm được thêm lần lượt trên Val-Screen 07–09/2022 bằng cùng cấu hình LightGBM-b.
-U1 · Lịch sử theo sản phẩm Tách p1–p4, tỷ lệ mua, thứ tự mua, đa dạng và đồng mua. U2 · Hành vi gần đây Cửa sổ 7, 14 và 60 ngày, thâm niên TRX, độ gần và tương tác DIALOG tháng trước. U3 · Hành vi nâng cao Entropy, giao dịch mới, khoảng nghỉ, ngoại tệ và tương tác giữa nguồn. U4 · Ngữ nghĩa hội thoại Embedding DIALOG 768 chiều, chỉ fit StandardScaler và PCA trên lịch sử train của từng tháng.
-Bản kết quả trên main ghi nhận  U1 và U2 qua sàng lọc . LightGBM-u được chọn từ nhóm base + U1 + U2.
-Notebook 16  · Bước 1 và 4A · Kết quả đã báo cáo trên  main ba10760</p></details>
+Bốn nhóm biến nâng cấp thử nghiệm cho LightGBM-u (348 biến):
+• U1 · Prior p1..p4 (72): Qua Gate 4A (+0,00290 PR-AUC, p=0,002).
+• U2 · Ngắn &amp; Tenure (114): Qua Gate 4A (+0,00519 PR-AUC, p=0,000).
+• U3 · Hành vi EDA (132): Không qua Gate 4A (p=0,140).
+• U4 · Embedding (30): Không qua Gate 4A (p=0,906).</p></details>
 </section>
 <section id="slide-19" aria-label="Trang 20" data-slide="20" data-title="Từ sàng lọc đến tập 119 biến">
 <div class="slide-frame h1-frame">
