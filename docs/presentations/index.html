@@ -1555,19 +1555,44 @@ Ma trận tỷ lệ mua Target B ở tháng tới khi đã từng mua Target A (
 <article id="h3-wide-rolling" aria-labelledby="h3-wide-rolling-title">
 <h2 id="h3-wide-rolling-title" class="part-title">03 · Mô hình H=1</h2>
 <section id="slide-metrics" aria-label="Trang 14" data-slide="14" data-title="Vì sao chọn PR-AUC và Lift@1%?">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · THƯỚC ĐO</p><h2>Vì sao chọn PR-AUC và Lift@1%?</h2><p class="h1-deck">Khách mua chỉ chiếm 0,67%–0,87% theo tháng trên Locked Test. Ngân sách giả định cho phép tiếp cận 1% khách.</p></header>
-<div class="h1-body"><div class="h1-grid"><div class="h1-card"><h3>PR-AUC</h3><p>Average Precision tổng hợp precision–recall qua các ngưỡng. Dùng để so sánh khả năng xếp hạng khách mua hiếm. Mốc ngẫu nhiên xấp xỉ tỷ lệ mua chung.</p></div><div class="h1-card"><h3>Lift@1%</h3><p>Lấy tỷ lệ mua trong 1% khách điểm cao nhất chia cho tỷ lệ mua chung của cùng tháng. Chỉ số đo mức tập trung người mua ở ngân sách đã chọn.</p></div></div></div>
-<footer><p class="h1-insight"><strong>LightGBM-u</strong> trung bình khoảng 89 người mua trong 1.003 khách ưu tiên, so với khoảng 7,7 người kỳ vọng khi chọn ngẫu nhiên. Lift bình quân tháng là <strong>11,62×</strong>.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 2 và 7B</small></footer>
+<div class="slide-frame metrics-frame">
+<div class="metrics-content">
+<header>
+<p class="metrics-kicker">PHẦN 03 · MÔ HÌNH H=1 · THƯỚC ĐO</p>
+<h2>Vì sao chọn PR-AUC và Lift@1%?</h2>
+<p class="metrics-context">Khách mua hiếm (<strong>~1%</strong> mỗi tháng) &amp; ngân sách tiếp cận giới hạn ở <strong>Top 1%</strong> (~1.003 khách/tháng).</p>
+</header>
+<div class="metrics-grid">
+<div class="metrics-card" style="border-top:4px solid #0E192D;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<h3 style="margin:0;font-size:28px;color:#0E192D;">PR-AUC</h3>
+<span style="background:#E2E8F0;color:#0E192D;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">XẾP HẠNG TOÀN CỤC</span>
+</div>
+<p class="metrics-purpose" style="color:#0D9488;font-weight:700;margin-bottom:8px;">Giữ độ chính xác trên tập mất cân bằng 99:1</p>
+<p style="margin:0 0 8px;">Tổng hợp <strong>Precision–Recall</strong> qua mọi ngưỡng, không bị phồng ảo bởi 99% khách không mua.</p>
+<p class="metrics-definition" style="background:#F8FAFC;padding:8px 12px;border-radius:8px;margin:0;"><strong>Mốc ngẫu nhiên:</strong> = tỷ lệ mua nền (~0,01)</p>
+</div>
+<div class="metrics-card" style="border-top:4px solid #0D9488;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<h3 style="margin:0;font-size:28px;color:#0D9488;">Lift@1%</h3>
+<span style="background:#CCFBF1;color:#0F766E;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">NGÂN SÁCH CHIẾN DỊCH</span>
+</div>
+<p class="metrics-purpose" style="color:#0E192D;font-weight:700;margin-bottom:8px;">Đo trực tiếp hiệu quả danh sách gọi Top 1%</p>
+<p style="margin:0 0 8px;">So sánh mật độ người mua trong <strong>1.003</strong> khách điểm cao nhất với chọn ngẫu nhiên.</p>
+<p class="metrics-definition" style="background:#F0FDFA;padding:8px 12px;border-radius:8px;margin:0;"><strong>Công thức:</strong> Precision@1% &divide; Tỷ lệ mua chung</p>
 </div>
 </div>
-<details><summary>Văn bản trang 14 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · THƯỚC ĐO
-Vì sao chọn PR-AUC và Lift@1%?
-Khách mua chỉ chiếm 0,67%–0,87% theo tháng trên Locked Test. Ngân sách giả định cho phép tiếp cận 1% khách.
-PR-AUC Average Precision tổng hợp precision–recall qua các ngưỡng. Dùng để so sánh khả năng xếp hạng khách mua hiếm. Mốc ngẫu nhiên xấp xỉ tỷ lệ mua chung. Lift@1% Lấy tỷ lệ mua trong 1% khách điểm cao nhất chia cho tỷ lệ mua chung của cùng tháng. Chỉ số đo mức tập trung người mua ở ngân sách đã chọn.
-LightGBM-u  trung bình khoảng 89 người mua trong 1.003 khách ưu tiên, so với khoảng 7,7 người kỳ vọng khi chọn ngẫu nhiên. Lift bình quân tháng là  11,62× .
-Notebook 16  · Bước 2 và 7B</p></details>
+<div class="metrics-example" style="display:flex;justify-content:space-around;align-items:center;text-align:center;">
+<span><strong>PR-AUC</strong> &rarr; Chọn mô hình tốt toàn cục</span>
+<span style="color:#94A3B8;">|</span>
+<span><strong>Lift@1%</strong> &rarr; Đo giá trị thực thi tại đúng ngân sách gọi</span>
+</div>
+</div>
+</div>
+<details><summary>Văn bản trang 14 / 28</summary><p>Vì sao chọn PR-AUC và Lift@1%?
+Khách mua hiếm (~1%/tháng) và ngân sách gọi giới hạn ở Top 1% (~1.003 khách).
+• PR-AUC: Đánh giá xếp hạng toàn cục trên dữ liệu mất cân bằng 99:1 (mốc ngẫu nhiên = tỷ lệ mua nền).
+• Lift@1%: Đo mức tập trung người mua ở Top 1% (= Precision@1% ÷ Tỷ lệ mua chung).</p></details>
 </section>
 <section id="slide-14" aria-label="Trang 15" data-slide="15" data-title="112 biến đầu vào của LightGBM-b">
 <div class="slide-frame h1-frame">
