@@ -1030,80 +1030,82 @@ img { display: block; width: 100%; height: auto; }
   background: linear-gradient(to right, #0d9488 var(--fill), #e0ebf0 var(--fill));
 }
 
-.timeline-panel {
+.period-content { grid-template-rows: auto 1fr; }
+.period-chart {
+  display: grid;
+  gap: .53cqw;
   margin: 0;
-  padding: .9cqw 1.25cqw;
+  padding: 1.2cqw 1.45cqw;
   border: 1px solid #cbdde4;
   border-radius: .9cqw;
-  background: #fff;
+  background: #f8fbfc;
 }
-.timeline-panel figcaption { font-size: 1.7cqw; font-weight: 750; }
-.timeline-inputs {
+.period-chart figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .75cqw; }
+.period-chart figcaption strong { font-size: 1.73cqw; }
+.period-chart figcaption span { color: #475569; font-size: 1.18cqw; }
+.period-row {
   display: grid;
-  grid-template-columns: minmax(0, 2.65fr) minmax(0, 1fr);
-  margin-top: .65cqw;
-  font-size: 1.32cqw;
+  grid-template-columns: 11.25cqw minmax(0, 1fr);
+  align-items: center;
+  gap: .6cqw;
+  font-size: 1.36cqw;
 }
-.timeline-history, .timeline-target { display: grid; align-content: start; gap: .4cqw; }
-.timeline-history { border-right: .18cqw solid #0f172a; }
-.timeline-target { padding-left: 1.35cqw; }
-.timeline-source { display: grid; grid-template-columns: 6.2cqw 1fr; align-items: center; }
-.timeline-source span {
-  margin-left: var(--offset);
-  padding: .27cqw .65cqw;
-  border-radius: .4cqw 0 0 .4cqw;
-  background: #bee8de;
-  color: #144b45;
-  font-weight: 700;
+.period-axis, .period-track { position: relative; }
+.period-axis {
+  height: 1.9cqw;
+  border-bottom: 1px solid #b8cbd6;
 }
-.timeline-target .timeline-test {
-  padding: .47cqw .7cqw;
-  border-radius: .38cqw;
-  font-size: 1.49cqw;
-  font-weight: 750;
-}
-.timeline-caption { display: flex; align-items: center; justify-content: space-between; gap: .75cqw; }
-.timeline-legend {
-  display: flex;
-  gap: 1cqw;
-  margin: 0;
-  padding: 0;
-  color: #334155;
+.period-axis span {
+  position: absolute;
+  bottom: .3cqw;
+  left: var(--at);
+  color: #475569;
   font-size: 1.12cqw;
-  list-style: none;
+  transform: translateX(-50%);
 }
-.timeline-legend li { display: flex; align-items: center; gap: .35cqw; }
-.timeline-legend span { width: .75cqw; height: .75cqw; border-radius: .2cqw; }
-.timeline-months {
-  width: 100%;
-  margin-top: .25cqw;
-  border-collapse: separate;
-  border-spacing: .27cqw .32cqw;
-  table-layout: fixed;
-  font-size: 1.27cqw;
-  line-height: 1.1;
+.period-axis span:first-child { transform: none; }
+.period-track {
+  height: 2.17cqw;
+  border-radius: .38cqw;
+  background: #edf3f6;
 }
-.timeline-period { width: 14%; }
-.timeline-months th { text-align: center; }
-.timeline-months th:first-child { text-align: left; }
-.timeline-months td {
-  height: 1.85cqw;
-  border-radius: .35cqw;
-  text-align: center;
-  font-size: 1cqw;
+.period-bar {
+  position: absolute;
+  inset: 0 calc(100% - var(--to)) 0 var(--from);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .36cqw;
+  font-size: 1.12cqw;
   font-weight: 750;
+  white-space: nowrap;
 }
-.timeline-burn { background: #dce3ec; }
-.timeline-train { background: #58b8ac; }
-.timeline-val { background: #becffd; color: #1b345c; }
-.timeline-test { background: #ffd3ab; color: #713c17; }
-.timeline-empty { background: #f1f5f9; }
+.period-events {
+  justify-content: flex-start;
+  padding-inline: .72cqw;
+  background: #bfe9df;
+  color: #114b44;
+}
+.period-labels { background: #dfe8f5; color: #213a5b; }
+.period-key {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .62cqw;
+  margin: .3cqw 0 0;
+}
+.period-key div { padding: .53cqw .74cqw; border-radius: .38cqw; }
+.period-key dt { font-size: 1.24cqw; font-weight: 750; }
+.period-key dd { margin: .17cqw 0 0; font-size: 1.13cqw; }
+.period-burn { background: #e2e8ef; color: #334155; }
+.period-train { background: #9cd8cc; color: #124b44; }
+.period-val { background: #c6d5fc; color: #203858; }
+.period-test { background: #ffd8b5; color: #683510; }
+
 /* Follow the presentation's white canvas and pale chart panels. */
 .h1-frame { background: #fff; }
 .h1-deck { color: #475569; font-size: 1.42cqw; }
 .h1-content h2 { font-size: 3.13cqw; }
 .h1-body { align-content: center; }
-.h1-body.timeline-body { align-content: start; }
 .h1-card { border-top-width: 1px; background: #f1f7f7; }
 .h1-card h3 { color: #142d3a; }
 .h1-insight {
@@ -1304,87 +1306,40 @@ Tổng quan dữ liệu MBD-mini (31/12/2020 – 31/01/2023 · 100.224 khách h�
 </section>
 <section id="slide-3" aria-label="Trang 3" data-slide="3" data-title="Dự báo mua hàng trong một tháng">
 <div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 01 · HIỂU DỮ LIỆU · MỐC DỰ BÁO</p><h2>Dự báo mua hàng trong một tháng</h2><p class="h1-deck">Tại 00:00 ngày đầu tháng m (giờ Moscow, UTC+3), dự báo khách có mua ít nhất 1 trong 4 sản phẩm trong tháng m hay không.</p></header>
-<div class="h1-body timeline-body">
-  <figure class="timeline-panel">
-    <figcaption>Cửa sổ đặc trưng và nhãn ở mỗi mốc chấm điểm</figcaption>
-    <div class="timeline-inputs">
-      <div class="timeline-history">
-        <p><strong>Đặc trưng trước cutoff</strong></p>
-        <div class="timeline-source"><b>TRX</b><span style="--offset: 0%">31/12/2020</span></div>
-        <div class="timeline-source"><b>DIALOG</b><span style="--offset: 8%">10/02/2021</span></div>
-        <div class="timeline-source"><b>GEO</b><span style="--offset: 45%">11/12/2021</span></div>
-      </div>
-      <div class="timeline-target">
-        <p><strong>Nhãn H=1</strong></p>
-        <p class="timeline-test">Tháng m</p>
-        <p>Có mua ≥1 trong 4 sản phẩm</p>
+<div class="h1-content period-content">
+<header><p class="h1-kicker">PHẦN 01 · HIỂU DỮ LIỆU · MỐC DỰ BÁO</p><h2>Dự báo mua hàng trong một tháng</h2></header>
+<div class="h1-body period-body">
+  <figure class="period-chart">
+    <figcaption><strong>Khung thời gian dữ liệu và các giai đoạn đánh giá</strong><span>Ba nguồn sự kiện kết thúc ngày 31/12/2022</span></figcaption>
+    <div class="period-row" aria-hidden="true">
+      <span></span>
+      <div class="period-axis">
+        <span style="--at:0.13%">01/2021</span>
+        <span style="--at:23.88%">07/2021</span>
+        <span style="--at:48.03%">01/2022</span>
+        <span style="--at:71.78%">07/2022</span>
+        <span style="--at:95.93%">01/2023</span>
       </div>
     </div>
-  </figure>
-  <figure class="timeline-panel">
-    <figcaption class="timeline-caption">
-      <span>Lịch huấn luyện cuốn chiếu</span>
-      <ul class="timeline-legend">
-        <li><span class="timeline-burn"></span>Burn-in</li>
-        <li><span class="timeline-train"></span>Train</li>
-        <li><span class="timeline-val"></span>Nhãn Validation</li>
-        <li><span class="timeline-test"></span>Nhãn Locked Test</li>
-      </ul>
-    </figcaption>
-    <table class="timeline-months" aria-label="Lịch Validation và Locked Test cho H bằng 1">
-      <colgroup><col class="timeline-period"><col span="12"></colgroup>
-      <thead><tr><th scope="col">Tháng dự báo</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th><th scope="col">07</th><th scope="col">08</th><th scope="col">09</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">01/23</th></tr></thead>
-      <tbody>
-<tr>
-  <th scope="row">Val 09/2022</th>
-  <td colspan="2" class="timeline-burn" aria-label="Burn-in tháng 02 và 03 năm 2022"></td>
-  <td colspan="5" class="timeline-train" aria-label="Huấn luyện từ tháng 04 năm 2022 đến hết tháng trước"></td>
-  <td class="timeline-val">Val</td><td class="timeline-empty"></td><td class="timeline-empty"></td><td class="timeline-empty"></td><td class="timeline-empty"></td>
-</tr>
-<tr>
-  <th scope="row">Val 10/2022</th>
-  <td colspan="2" class="timeline-burn" aria-label="Burn-in tháng 02 và 03 năm 2022"></td>
-  <td colspan="6" class="timeline-train" aria-label="Huấn luyện từ tháng 04 năm 2022 đến hết tháng trước"></td>
-  <td class="timeline-val">Val</td><td class="timeline-empty"></td><td class="timeline-empty"></td><td class="timeline-empty"></td>
-</tr>
-<tr>
-  <th scope="row">Test 11/2022</th>
-  <td colspan="2" class="timeline-burn" aria-label="Burn-in tháng 02 và 03 năm 2022"></td>
-  <td colspan="7" class="timeline-train" aria-label="Huấn luyện từ tháng 04 năm 2022 đến hết tháng trước"></td>
-  <td class="timeline-test">Test</td><td class="timeline-empty"></td><td class="timeline-empty"></td>
-</tr>
-<tr>
-  <th scope="row">Test 12/2022</th>
-  <td colspan="2" class="timeline-burn" aria-label="Burn-in tháng 02 và 03 năm 2022"></td>
-  <td colspan="8" class="timeline-train" aria-label="Huấn luyện từ tháng 04 năm 2022 đến hết tháng trước"></td>
-  <td class="timeline-test">Test</td><td class="timeline-empty"></td>
-</tr>
-<tr>
-  <th scope="row">Test 01/2023</th>
-  <td colspan="2" class="timeline-burn" aria-label="Burn-in tháng 02 và 03 năm 2022"></td>
-  <td colspan="9" class="timeline-train" aria-label="Huấn luyện từ tháng 04 năm 2022 đến hết tháng trước"></td>
-  <td class="timeline-test">Test</td>
-</tr>
-      </tbody>
-    </table>
+      <div class="period-row"><strong>TRX</strong><div class="period-track"><span class="period-bar period-events" style="--from:0.00%;--to:95.93%">Từ 31/12/2020</span></div></div>
+      <div class="period-row"><strong>DIALOG</strong><div class="period-track"><span class="period-bar period-events" style="--from:5.38%;--to:95.93%">Từ 10/02/2021</span></div></div>
+      <div class="period-row"><strong>GEO</strong><div class="period-track"><span class="period-bar period-events" style="--from:45.28%;--to:95.93%">Từ 11/12/2021</span></div></div>
+      <div class="period-row"><strong>Nhãn mua</strong><div class="period-track"><span class="period-bar period-labels" style="--from:52.10%;--to:100.00%">02/2022–01/2023</span></div></div>
+    <dl class="period-key">
+      <div class="period-burn"><dt>02–03/2022</dt><dd>Tích lũy lịch sử</dd></div>
+      <div class="period-train"><dt>04–08/2022</dt><dd>Train cho kỳ Val đầu</dd></div>
+      <div class="period-val"><dt>09–10/2022</dt><dd>Val baseline</dd></div>
+      <div class="period-test"><dt>11/2022–01/2023</dt><dd>Locked Test</dd></div>
+    </dl>
   </figure>
 </div>
-<footer><p class="h1-insight"><strong>Non-OOC</strong> dùng toàn bộ khách trong từng tháng. Đặc trưng chỉ dùng sự kiện trước cutoff và nhãn các tháng đã qua.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 0–2</small></footer>
 </div>
 </div>
 <details><summary>Văn bản trang 3 / 28</summary><p>PHẦN 01 · HIỂU DỮ LIỆU · MỐC DỰ BÁO
 Dự báo mua hàng trong một tháng
-Tại 00:00 ngày đầu tháng m (giờ Moscow, UTC+3), dự báo khách có mua ít nhất 1 trong 4 sản phẩm trong tháng m hay không.
-Dữ liệu bắt đầu từ 31/12/2020 (TRX), 10/02/2021 (DIALOG) và 11/12/2021 (GEO).
-Nhãn H=1 nằm trong một ô tháng duy nhất ở mỗi dòng lịch.
-Burn-in 02–03/2022 Tạo lịch sử mua và phủ cửa sổ GEO 90 ngày
-Train mở rộng 04/2022 đến m−1 Huấn luyện lại trước khi chấm tháng m
-Validation 09–10/2022 Benchmark baseline trên 200.448 dòng khách–tháng
-Locked Test 11/2022–01/2023 Giữ cấu hình cố định khi huấn luyện cuốn chiếu và chấm 300.672 dòng khách–tháng
-Non-OOC  dùng toàn bộ khách trong từng tháng. Đặc trưng chỉ dùng sự kiện trước cutoff và nhãn các tháng đã qua.
-Notebook 16  · Bước 0–2</p></details>
+TRX: 31/12/2020–31/12/2022. DIALOG: 10/02/2021–31/12/2022. GEO: 11/12/2021–31/12/2022.
+Nhãn mua theo tháng: 02/2022–01/2023.
+02–03/2022: Tích lũy lịch sử. 04–08/2022: Train cho kỳ Val đầu. 09–10/2022: Val baseline. 11/2022–01/2023: Locked Test.</p></details>
 </section>
 <section id="slide-4" aria-label="Trang 4" data-slide="4" data-title="Tỷ lệ mua và mua quay lại theo tháng">
 <div class="slide-frame">
