@@ -1594,29 +1594,47 @@ Khách mua hiếm (~1%/tháng) và ngân sách gọi giới hạn ở Top 1% (~1
 • PR-AUC: Đánh giá xếp hạng toàn cục trên dữ liệu mất cân bằng 99:1 (mốc ngẫu nhiên = tỷ lệ mua nền).
 • Lift@1%: Đo mức tập trung người mua ở Top 1% (= Precision@1% ÷ Tỷ lệ mua chung).</p></details>
 </section>
-<section id="slide-14" aria-label="Trang 15" data-slide="15" data-title="112 biến đầu vào của LightGBM-b">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · BIẾN BASELINE</p><h2>112 biến đầu vào của LightGBM-b</h2><p class="h1-deck">Bốn nhóm dùng dữ liệu trước cutoff. Các cửa sổ sự kiện gồm 30, 90, 180 ngày và toàn bộ lịch sử.</p></header>
-<div class="h1-body"><table class="h1-table"><thead><tr><th scope="col">Nhóm</th><th scope="col">Số biến</th><th scope="col">Tín hiệu</th><th scope="col">Ví dụ</th></tr></thead><tbody>
-<tr><th scope="row">TRX</th><td>72</td><td>Số lượng, ngày hoạt động, độ gần, số tiền mã 11 và số mã khác nhau</td><td>base_trx_30_count</td></tr>
-<tr><th scope="row">Lịch sử mua</th><td>8</td><td>Lịch sử y_any gộp 4 sản phẩm, có dùng nhãn tháng liền trước</td><td>base_prior_any_1m</td></tr>
-<tr><th scope="row">DIALOG</th><td>8</td><td>Số hội thoại và số ngày có hội thoại</td><td>base_dlg_90_count</td></tr>
-<tr><th scope="row">GEO</th><td>24</td><td>Hoạt động, độ gần và số vùng geohash cấp 4–6</td><td>base_geo_180_days</td></tr>
-</tbody></table></div>
-<footer><p class="h1-insight"><strong>72 + 8 + 8 + 24 = 112.</strong> Lịch sử theo từng sản phẩm, thâm niên và cold-start được thử ở các nhóm mở rộng.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 1</small></footer>
+<section id="slide-14" aria-label="Trang 15" data-slide="15" data-title="Các nhóm biến thô đã dùng trong baseline">
+<div class="slide-frame baseline-overview">
+<div style="padding:36px 52px;width:100%;box-sizing:border-box;">
+<p class="slide-chapter-kicker tall" style="position:static;margin:0 0 6px;">PHẦN 03 · MÔ HÌNH H=1 · BIẾN BASELINE</p>
+<h2 style="font-size:32px;color:#0E192D;margin:0 0 22px;">Các nhóm biến thô đã dùng trong baseline (112 biến)</h2>
+<table class="baseline-table" aria-label="Phân nhóm 112 biến baseline" style="position:static;width:100%;margin:0;">
+<colgroup><col style="width:19%"><col style="width:6%"><col style="width:30%"><col style="width:45%"></colgroup>
+<thead>
+<tr><th scope="col">Nhóm biến</th><th scope="col">SL</th><th scope="col">Xoay quanh tín hiệu gì?</th><th scope="col">Cách tính cốt lõi (<code>&lt; YYYY-MM-01 00:00 MSK</code>)</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1. TRX (Giao dịch)</th><td><strong>72</strong></td>
+<td>Tần suất, độ gần, giá trị và độ đa dạng giao dịch.</td>
+<td>4 cửa sổ (<code>30d, 90d, 180d, all</code>): đếm, số ngày, recency, thống kê tiền <code>currency11</code> và <code>nunique</code> 11 mã.<br><code>base_trx_30_count</code>, <code>base_trx_90_currency11_sum</code></td>
+</tr>
+<tr class="baseline-priors">
+<th scope="row">2. Priors (Lịch sử mua)</th><td><strong>8</strong></td>
+<td><strong>Tổng lịch sử mua <code>y_any</code></strong> (<code>lag = 0</code>, chưa tách <code>p1..p4</code>).</td>
+<td>Mua <code>1m, 2m, 3m, 6m, ever, all_months</code>, <code>recency</code> và <code>first_recency</code>.<br><code>base_prior_any_1m</code>, <code>base_prior_any_recency</code></td>
+</tr>
+<tr class="baseline-dialog">
+<th scope="row">3. DIALOG (Hội thoại)</th><td><strong>8</strong></td>
+<td>Mức độ tương tác tư vấn, chăm sóc khách hàng.</td>
+<td>4 cửa sổ (<code>30d, 90d, 180d, all</code>): đếm hội thoại và số ngày gọi (đẩy <code>recency</code> &amp; embedding sang Update).<br><code>base_dlg_30_count</code>, <code>base_dlg_90_days</code></td>
+</tr>
+<tr>
+<th scope="row">4. GEO (Vị trí app)</th><td><strong>24</strong></td>
+<td>Mức độ hoạt động và độ phủ địa lý.</td>
+<td>4 cửa sổ (<code>30d, 90d, 180d, all</code>): đếm sự kiện, số ngày, recency và số vùng geohash 4, 5, 6.<br><code>base_geo_30_count</code>, <code>base_geo_90_geohash_6_unique</code></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <details><summary>Văn bản trang 15 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · BIẾN BASELINE
-112 biến đầu vào của LightGBM-b
-Bốn nhóm dùng dữ liệu trước cutoff. Các cửa sổ sự kiện gồm 30, 90, 180 ngày và toàn bộ lịch sử.
-Nhóm Số biến Tín hiệu Ví dụ
-TRX 72 Số lượng, ngày hoạt động, độ gần, số tiền mã 11 và số mã khác nhau base_trx_30_count
-Lịch sử mua 8 Lịch sử y_any gộp 4 sản phẩm, có dùng nhãn tháng liền trước base_prior_any_1m
-DIALOG 8 Số hội thoại và số ngày có hội thoại base_dlg_90_count
-GEO 24 Hoạt động, độ gần và số vùng geohash cấp 4–6 base_geo_180_days
-72 + 8 + 8 + 24 = 112.  Lịch sử theo từng sản phẩm, thâm niên và cold-start được thử ở các nhóm mở rộng.
-Notebook 16  · Bước 1</p></details>
+Các nhóm biến thô đã dùng trong baseline (112 biến):
+• 1. TRX (72): Tần suất, độ gần, giá trị currency=11 và nunique 11 mã trên 30d/90d/180d/all.
+• 2. Priors (8): Lịch sử mua tổng y_any (lag=0, chưa tách p1..p4).
+• 3. DIALOG (8): Tần suất và số ngày gọi trên 30d/90d/180d/all.
+• 4. GEO (24): Tần suất, số ngày, recency và geohash 4/5/6 trên 30d/90d/180d/all.</p></details>
 </section>
 <section id="slide-15" aria-label="Trang 16" data-slide="16" data-title="LightGBM-b dẫn đầu trên Validation">
 <div class="slide-frame h1-frame">
