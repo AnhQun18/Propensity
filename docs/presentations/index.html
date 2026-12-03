@@ -1309,32 +1309,42 @@ Tổng quan dữ liệu MBD-mini (31/12/2020 – 31/01/2023 · 100.224 khách h�
 <div class="h1-content">
 <header>
 <p class="h1-kicker">PHẦN 01 · HIỂU DỮ LIỆU · KHUNG THỜI GIAN</p>
-<h2>Khung thời gian dữ liệu &amp; các giai đoạn đánh giá (H = 1)</h2>
-<p class="h1-deck">Ba nguồn sự kiện kết thúc ngày <strong>31/12/2022</strong>; dự báo mua hàng tháng kế tiếp (<code>lag = 0</code>, không vùng cách ly).</p>
+<h2>Khung thời gian dữ liệu &amp; Lịch Rolling H = 1</h2>
+<p class="h1-deck">Ba nguồn sự kiện kết thúc ngày <strong>31/12/2022</strong>; đánh giá theo <strong>rolling mở rộng</strong> (<code>train 04..m-1 &rarr; chấm m</code>, <code>lag = 0</code>).</p>
 </header>
 <div class="h1-body">
-<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px 20px;margin-bottom:14px;">
-<div style="display:grid;grid-template-columns:110px 1fr;row-gap:10px;align-items:center;font-size:14px;">
+<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px 20px 16px;margin-bottom:24px;">
+<div style="font-size:12px;font-weight:700;color:#64748B;letter-spacing:.04em;margin-bottom:8px;">1 · THỜI GIAN TỆP DỮ LIỆU GỐC (TRỤC 01/2021 – 01/2023)</div>
+<div style="display:grid;grid-template-columns:100px 1fr;align-items:center;margin-bottom:6px;">
+<span></span>
+<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#475569;border-bottom:1.5px solid #CBD5E1;padding-bottom:4px;">
+<span>01/2021</span><span>07/2021</span><span>01/2022</span><span>07/2022</span><span>01/2023</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:100px 1fr;row-gap:8px;align-items:center;font-size:13.5px;">
 <strong style="color:#0E192D;">TRX</strong>
-<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;width:95%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 31/12/2020 &rarr; 31/12/2022</div></div>
+<div style="background:#E2E8F0;border-radius:999px;height:24px;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;width:96%;padding-left:12px;display:flex;align-items:center;font-size:12.5px;">31/12/2020 &rarr; 31/12/2022</div></div>
 <strong style="color:#0E192D;">DIALOG</strong>
-<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:5%;width:90%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 10/02/2021 &rarr; 31/12/2022</div></div>
+<div style="background:#E2E8F0;border-radius:999px;height:24px;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:5%;width:91%;padding-left:12px;display:flex;align-items:center;font-size:12.5px;">10/02/2021 &rarr; 31/12/2022</div></div>
 <strong style="color:#0E192D;">GEO</strong>
-<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:46%;width:49%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 11/12/2021 &rarr; 31/12/2022</div></div>
+<div style="background:#E2E8F0;border-radius:999px;height:24px;overflow:hidden;"><div style="background:#E2E8F0;height:100%;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:46%;width:50%;padding-left:12px;display:flex;align-items:center;font-size:12.5px;">11/12/2021 &rarr; 31/12/2022</div></div></div>
 <strong style="color:#0E192D;">Nhãn mua</strong>
-<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#DBEAFE;color:#1E40AF;font-weight:700;height:100%;margin-left:54%;width:46%;justify-content:center;display:flex;align-items:center;font-size:13px;">02/2022 – 01/2023 (12 tháng)</div></div>
+<div style="background:#E2E8F0;border-radius:999px;height:24px;overflow:hidden;"><div style="background:#DBEAFE;color:#1E40AF;font-weight:700;height:100%;margin-left:54%;width:46%;justify-content:center;display:flex;align-items:center;font-size:12.5px;">02/2022 – 01/2023 (12 tháng)</div></div>
 </div>
 </div>
+<div style="font-size:12px;font-weight:700;color:#64748B;letter-spacing:.04em;margin-bottom:8px;">2 · CÁCH CHIA TRAIN – VAL – TEST THEO ROLLING MỞ RỘNG (NHÃN 02/2022 – 01/2023)</div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
-<div style="background:#F1F5F9;border-top:4px solid #64748B;border-radius:10px;padding:12px 14px;"><strong style="color:#0E192D;font-size:15px;">02–03/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#475569;"><strong>Burn-in:</strong> Phủ đủ 90d GEO &amp; lịch sử <code>prior</code></p></div>
-<div style="background:#ECFDF5;border-top:4px solid #059669;border-radius:10px;padding:12px 14px;"><strong style="color:#065F46;font-size:15px;">04–08/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#047857;"><strong>Train rolling:</strong> Mở rộng dần <code>04..m-1</code></p></div>
-<div style="background:#EFF6FF;border-top:4px solid #2563EB;border-radius:10px;padding:12px 14px;"><strong style="color:#1E40AF;font-size:15px;">09–10/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#1D4ED8;"><strong>Validation:</strong> Chọn biến, khóa K &amp; tuning</p></div>
-<div style="background:#FFFBEB;border-top:4px solid #D97706;border-radius:10px;padding:12px 14px;"><strong style="color:#B45309;font-size:15px;">11/2022–01/2023</strong><p style="margin:4px 0 0;font-size:13px;color:#B45309;"><strong>Locked Test:</strong> Đánh giá độc lập 1 lần</p></div>
+<div style="background:#F1F5F9;border-top:4px solid #64748B;border-radius:10px;padding:11px 13px;"><strong style="color:#0E192D;font-size:14.5px;">02–03/2022</strong><p style="margin:4px 0 0;font-size:12.5px;color:#475569;"><strong>Burn-in:</strong> Chỉ tính <code>GEO 90d</code> &amp; <code>prior</code>, không làm dòng train.</p></div>
+<div style="background:#ECFDF5;border-top:4px solid #059669;border-radius:10px;padding:11px 13px;"><strong style="color:#065F46;font-size:14.5px;">04–06/2022</strong><p style="margin:4px 0 0;font-size:12.5px;color:#047857;"><strong>Train nền:</strong> Tập huấn luyện khởi đầu; mở rộng dần tới <code>m-1</code>.</p></div>
+<div style="background:#EFF6FF;border-top:4px solid #2563EB;border-radius:10px;padding:11px 13px;"><strong style="color:#1E40AF;font-size:14.5px;">07–10/2022</strong><p style="margin:4px 0 0;font-size:12.5px;color:#1D4ED8;"><strong>Val Rolling:</strong> <code>07–09</code> lọc biến; <code>10</code> khóa <code>K</code> (mỗi kỳ train <code>04..m-1</code>).</p></div>
+<div style="background:#FFFBEB;border-top:4px solid #D97706;border-radius:10px;padding:11px 13px;"><strong style="color:#B45309;font-size:14.5px;">11/2022–01/2023</strong><p style="margin:4px 0 0;font-size:12.5px;color:#B45309;"><strong>Locked Test:</strong> Retrain <code>04..m-1</code> &rarr; chấm độc lập từng tháng.</p></div>
 </div>
 </div>
 </div>
 </div>
-<details><summary>Văn bản trang 3 / 28</summary><p>Khung thời gian dữ liệu và các giai đoạn đánh giá (H=1): TRX từ 31/12/2020, DIALOG từ 10/02/2021, GEO từ 11/12/2021, nhãn mua 02/2022–01/2023. Burn-in 02–03/2022, Train rolling 04–08/2022, Validation 09–10/2022, Locked Test 11/2022–01/2023.</p></details>
+<details><summary>Văn bản trang 3 / 28</summary><p>Khung thời gian dữ liệu và Lịch Rolling H=1:
+• Dữ liệu gốc (01/2021–01/2023): TRX từ 31/12/2020, DIALOG từ 10/02/2021, GEO từ 11/12/2021, nhãn mua 02/2022–01/2023.
+• Chia Train–Val–Test rolling mở rộng: Burn-in 02–03/2022; Train nền 04–06/2022; Val Rolling 07–10/2022 (07–09 sàng lọc, 10 khóa K); Locked Test 11/2022–01/2023 (mỗi tháng m retrain trên 04..m-1).</p></details>
 </section>
 <section id="slide-4" aria-label="Trang 4" data-slide="4" data-title="Tỷ lệ mua và mua quay lại theo tháng">
 <div class="slide-frame">
