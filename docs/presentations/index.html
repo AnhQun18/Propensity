@@ -1287,6 +1287,130 @@ img { display: block; width: 100%; height: auto; }
 DỰ ĐOÁN XU HƯỚNG MUA HÀNG
 Dự báo một tháng (H=1), theo notebook 16.</p></details>
 </section>
+<section id="slide-16" aria-label="Trang 17" data-slide="17" data-title="Kiểm tra độ nhạy theo độ trễ DIALOG">
+<div class="slide-frame h1-frame">
+<div class="h1-content">
+<header><p class="h1-kicker">PHẦN 04 · PHỤ LỤC · KIỂM CHỨNG DIALOG</p><h2>Kiểm tra độ nhạy theo độ trễ DIALOG</h2><p class="h1-deck">Audit H=1 trên Validation cho thấy tín hiệu DIALOG gần cutoff là hành vi thật, giảm đều khi lùi 7 và 14 ngày.</p></header>
+<div class="h1-body">
+<div class="audit-layout"><div class="result-panel audit-list"><p><strong>Bước 3 · Val 09–10/2022 (75 biến TRX + 3 DIALOG)</strong></p><div class="audit-row"><strong>0 ngày</strong><span>PR-AUC <strong>0,04205</strong> · Lift@1% <strong>9,16×</strong> (sát cutoff Moscow)</span></div><div class="audit-row"><strong>7 ngày</strong><span>PR-AUC <strong>0,03727</strong> · Lift@1% <strong>7,50×</strong> (bỏ 7 ngày cuối)</span></div><div class="audit-row"><strong>14 ngày</strong><span>PR-AUC <strong>0,03315</strong> · Lift@1% <strong>6,68×</strong> (bỏ 14 ngày cuối)</span></div></div><div><div class="h1-card"><h3>Kết luận Bước 3</h3><p>Lùi 7–14 ngày làm PR-AUC giảm dần nhưng vẫn giữ tín hiệu mạnh — không phải rò rỉ biên cutoff.</p></div><div class="h1-card"><h3>Kiểm tra lại sau chọn 119 biến (Val 09)</h3><p><code>lag_0d</code>: PR-AUC <strong>0,04657</strong> (<strong>9,57×</strong>, ROC 0,7859) → <code>lag_7d</code>: PR-AUC <strong>0,04450</strong> (<strong>9,17×</strong>, ROC 0,7775).</p></div></div></div>
+</div>
+<footer><p class="h1-insight">Tín hiệu DIALOG sát cutoff mang giá trị dự báo thật và vẫn bền vững trên tập 119 biến đã chọn.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/3d61fc1/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3 và 4B.4</small></footer>
+</div>
+</div>
+<details><summary>Văn bản trang 17 / 28</summary><p>PHẦN 04 · PHỤ LỤC · KIỂM CHỨNG DIALOG
+Kiểm tra độ nhạy theo độ trễ DIALOG
+• Bước 3 (Val 09–10/2022, 75 biến): lag_0d PR-AUC 0,04205 (9,16×) → lag_7d 0,03727 (7,50×) → lag_14d 0,03315 (6,68×).
+• Kiểm tra lại sau chọn 119 biến (Val 09/2022): lag_0d PR-AUC 0,04657 (9,57×) → lag_7d 0,04450 (9,17×).</p></details>
+</section>
+
+<section id="slide-17" aria-label="Trang 18" data-slide="18" data-title="Kiểm chứng cutoff và thâm niên giao dịch">
+<div class="slide-frame h1-frame">
+<div class="h1-content">
+<header><p class="h1-kicker">PHẦN 04 · PHỤ LỤC · KIỂM CHỨNG ĐỘ BỀN</p><h2>Kiểm chứng cutoff và thâm niên giao dịch</h2><p class="h1-deck">Hai phép đối chiếu chạy trên Val 09–10/2022.</p></header>
+<div class="h1-body">
+<div class="result-panel">
+<table class="h1-table" aria-label="Thiết kế kiểm tra múi giờ và thâm niên TRX">
+<thead><tr><th scope="col">Đối chiếu</th><th scope="col">Phương án gốc</th><th scope="col">Phương án đối chứng</th><th scope="col">Yếu tố thay đổi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cutoff TRX</th><td>00:00 Moscow</td><td>00:00 UTC</td><td>Các giao dịch ở ranh giới 3 giờ</td></tr>
+<tr><th scope="row">Thâm niên TRX</th><td>Thâm niên gốc</td><td>Chặn tối đa 365 ngày</td><td>Hai cấu hình mở rộng có 113 biến</td></tr>
+</tbody></table></div>
+</div>
+<footer><p class="h1-insight">Notebook ghi PR-AUC, Lift@1% và ROC-AUC vào <strong>val_verification_audits.csv</strong>. Kết quả bảng này chưa được lưu trong notebook.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3</small></footer>
+</div>
+</div>
+<details><summary>Văn bản trang 18 / 28</summary><p>PHẦN 04 · PHỤ LỤC · KIỂM CHỨNG ĐỘ BỀN
+Kiểm chứng cutoff và thâm niên giao dịch
+Hai phép đối chiếu chạy trên Val 09–10/2022.
+Giờ Moscow và UTC Giữ các biến TRX của LightGBM-b. Đổi mốc cắt để kiểm tra ảnh hưởng của các giao dịch nằm trong chênh lệch 3 giờ. Thâm niên gốc và cap365 So sánh LightGBM-b khi bổ sung tuổi lịch sử TRX thô hoặc chặn ở 365 ngày. Hai cấu hình mở rộng đều có 113 biến.
+Notebook ghi PR-AUC, Lift@1% và ROC-AUC vào  val_verification_audits.csv . Kết quả bảng này chưa được lưu trong notebook.
+Notebook 16  · Bước 3</p></details>
+</section>
+
+<section id="slide-22" aria-label="Trang 23" data-slide="23" data-title="Hiệu năng theo từng nhóm khách">
+<div class="slide-frame h1-frame">
+<div class="h1-content">
+<header><p class="h1-kicker">PHẦN 04 · PHỤ LỤC · PHÂN TÍCH LÁT CẮT</p><h2>Hiệu năng theo từng nhóm khách</h2><p class="h1-deck">Gộp ba tháng Locked Test, bình quân điểm qua seed trước khi tính chỉ số. Top 1% được tính trong mỗi nhóm.</p></header>
+<div class="h1-body">
+<div class="result-legend"><span style="--series:#173246">LightGBM-b</span><span style="--series:#0d887e">LightGBM-u</span></div><div class="result-charts">
+<figure class="result-panel">
+<figcaption>PR-AUC theo nhóm khách</figcaption>
+<div class="result-plot" style="--plot-height:12.75cqw">
+<div class="result-axis" aria-hidden="true"><span>0,20</span><span>0,15</span><span>0,10</span><span>0,05</span><span>0,00</span></div>
+<div class="result-groups" style="--groups:4">
+<div class="result-group"><div class="result-bar" style="--series:#173246;--height:76.220%" aria-label="0 TRX + có DIALOG · LightGBM-b · 0,152"><span>0,152</span></div><div class="result-bar" style="--series:#0d887e;--height:85.095%" aria-label="0 TRX + có DIALOG · LightGBM-u · 0,170"><span>0,170</span></div><span class="result-label">0 TRX + có DIALOG</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:20.310%" aria-label="Cold-start · LightGBM-b · 0,041"><span>0,041</span></div><div class="result-bar" style="--series:#0d887e;--height:20.660%" aria-label="Cold-start · LightGBM-u · 0,041"><span>0,041</span></div><span class="result-label">Cold-start</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:26.970%" aria-label="Đã từng mua · LightGBM-b · 0,054"><span>0,054</span></div><div class="result-bar" style="--series:#0d887e;--height:30.055%" aria-label="Đã từng mua · LightGBM-u · 0,060"><span>0,060</span></div><span class="result-label">Đã từng mua</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:16.225%" aria-label="Chưa từng mua · LightGBM-b · 0,032"><span>0,032</span></div><div class="result-bar" style="--series:#0d887e;--height:19.310%" aria-label="Chưa từng mua · LightGBM-u · 0,039"><span>0,039</span></div><span class="result-label">Chưa từng mua</span></div>
+</div>
+</div>
+</figure>
+<figure class="result-panel">
+<figcaption>Lift@1% theo nhóm khách</figcaption>
+<div class="result-plot" style="--plot-height:12.75cqw">
+<div class="result-axis" aria-hidden="true"><span>16</span><span>12</span><span>8</span><span>4</span><span>0</span></div>
+<div class="result-groups" style="--groups:4">
+<div class="result-group"><div class="result-bar" style="--series:#173246;--height:66.080%" aria-label="0 TRX + có DIALOG · LightGBM-b · 10,57×"><span>10,57×</span></div><div class="result-bar" style="--series:#0d887e;--height:44.053%" aria-label="0 TRX + có DIALOG · LightGBM-u · 7,05×"><span>7,05×</span></div><span class="result-label">0 TRX + có DIALOG</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:38.587%" aria-label="Cold-start · LightGBM-b · 6,17×"><span>6,17×</span></div><div class="result-bar" style="--series:#0d887e;--height:38.587%" aria-label="Cold-start · LightGBM-u · 6,17×"><span>6,17×</span></div><span class="result-label">Cold-start</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:27.552%" aria-label="Đã từng mua · LightGBM-b · 4,41×"><span>4,41×</span></div><div class="result-bar" style="--series:#0d887e;--height:28.413%" aria-label="Đã từng mua · LightGBM-u · 4,55×"><span>4,55×</span></div><span class="result-label">Đã từng mua</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:71.324%" aria-label="Chưa từng mua · LightGBM-b · 11,41×"><span>11,41×</span></div><div class="result-bar" style="--series:#0d887e;--height:82.815%" aria-label="Chưa từng mua · LightGBM-u · 13,25×"><span>13,25×</span></div><span class="result-label">Chưa từng mua</span></div>
+</div>
+</div>
+</figure>
+</div><div class="reference-cards"><div class="h1-card"><h3>0 TRX + có DIALOG</h3><p class="metric-value">55 lượt mua</p><p>Lift@1% giảm từ 10,57× xuống 7,05×.</p></div>
+<div class="h1-card"><h3>CHƯA TỪNG MUA</h3><p class="metric-value">13,25×</p><p>Lift@1% của LightGBM-u, từ mức 11,41×.</p></div>
+<div class="h1-card"><h3>COLD-START</h3><p class="metric-value">48 lượt mua</p><p>Lift@1% giữ ở mức 6,17×.</p></div></div>
+</div>
+<footer><p class="h1-insight">Ở nhóm <strong>0 TRX nhưng có DIALOG</strong>, PR-AUC tăng và Lift@1% giảm. Đây là kết quả theo lát cắt.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 7B</small></footer>
+</div>
+</div>
+<details><summary>Văn bản trang 23 / 28</summary><p>PHẦN 04 · PHỤ LỤC · PHÂN TÍCH LÁT CẮT
+Hiệu năng theo từng nhóm khách
+Gộp ba tháng Locked Test, bình quân điểm qua seed trước khi tính chỉ số. Top 1% được tính trong mỗi nhóm.
+Lát cắt Dòng khách–tháng PR-AUC b → u Lift@1% b → u
+Toàn bộ Locked Test 300.672 0,03999 → 0,04571 10,30× → 11,95×
+0 TRX nhưng có DIALOG trong 90 ngày 2.326 0,15244 → 0,17019 10,57× → 7,05×
+Cold-start 2.272 0,04062 → 0,04132 6,17× → 6,17×
+Đã từng mua 28.326 0,05394 → 0,06011 4,41× → 4,55×
+Chưa từng mua 272.346 0,03245 → 0,03862 11,41× → 13,25×
+Ở nhóm  0 TRX nhưng có DIALOG  (55 lượt mua), PR-AUC tăng nhưng Lift@1% giảm. Đây là kết quả theo lát cắt, chưa đo tác động riêng của DIALOG.
+Notebook 16  · Bước 7B</p></details>
+</section>
+
+<section id="slide-23" aria-label="Trang 24" data-slide="24" data-title="Hiệu chỉnh xác suất theo tháng">
+<div class="slide-frame h1-frame">
+<div class="h1-content">
+<header><p class="h1-kicker">PHẦN 04 · PHỤ LỤC · KIỂM ĐỊNH XÁC SUẤT</p><h2>Hiệu chỉnh xác suất theo tháng</h2><p class="h1-deck">Kiểm tra LogLoss và độ dốc hiệu chỉnh của LightGBM-b và LightGBM-u trong từng tháng Locked Test.</p></header>
+<div class="h1-body">
+<div class="result-legend"><span style="--series:#173246">LightGBM-b</span><span style="--series:#0d887e">LightGBM-u</span></div><div class="result-charts">
+<figure class="result-panel">
+<figcaption>LogLoss · thấp hơn là tốt hơn</figcaption>
+<div class="result-plot" style="--plot-height:19cqw">
+<div class="result-axis" aria-hidden="true"><span>0,060</span><span>0,045</span><span>0,030</span><span>0,015</span><span>0,000</span></div>
+<div class="result-groups" style="--groups:3">
+<div class="result-group"><div class="result-bar" style="--series:#173246;--height:74.000%" aria-label="11/2022 · LightGBM-b · 0,04440"><span>0,04440</span></div><div class="result-bar" style="--series:#0d887e;--height:73.800%" aria-label="11/2022 · LightGBM-u · 0,04428"><span>0,04428</span></div><span class="result-label">11/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:66.000%" aria-label="12/2022 · LightGBM-b · 0,03960"><span>0,03960</span></div><div class="result-bar" style="--series:#0d887e;--height:66.367%" aria-label="12/2022 · LightGBM-u · 0,03982"><span>0,03982</span></div><span class="result-label">12/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:59.750%" aria-label="01/2023 · LightGBM-b · 0,03585"><span>0,03585</span></div><div class="result-bar" style="--series:#0d887e;--height:59.767%" aria-label="01/2023 · LightGBM-u · 0,03586"><span>0,03586</span></div><span class="result-label">01/2023</span></div>
+</div>
+</div>
+</figure>
+<figure class="result-panel">
+<figcaption>Độ dốc hiệu chỉnh · mốc lý tưởng 1</figcaption>
+<div class="result-plot" style="--plot-height:19cqw">
+<div class="result-axis" aria-hidden="true"><span>1,2</span><span>0,9</span><span>0,6</span><span>0,3</span><span>0,0</span></div>
+<div class="result-groups" style="--groups:3">
+<span class="result-reference" style="--height:83.333%" aria-hidden="true"></span><div class="result-group"><div class="result-bar" style="--series:#173246;--height:82.127%" aria-label="11/2022 · LightGBM-b · 0,986"><span>0,986</span></div><div class="result-bar" style="--series:#0d887e;--height:84.578%" aria-label="11/2022 · LightGBM-u · 1,015"><span>1,015</span></div><span class="result-label">11/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:84.242%" aria-label="12/2022 · LightGBM-b · 1,011"><span>1,011</span></div><div class="result-bar" style="--series:#0d887e;--height:87.031%" aria-label="12/2022 · LightGBM-u · 1,044"><span>1,044</span></div><span class="result-label">12/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:84.185%" aria-label="01/2023 · LightGBM-b · 1,010"><span>1,010</span></div><div class="result-bar" style="--series:#0d887e;--height:89.061%" aria-label="01/2023 · LightGBM-u · 1,069"><span>1,069</span></div><span class="result-label">01/2023</span></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<footer><p class="h1-insight">Độ dốc lý tưởng là <strong>1</strong>. LightGBM-u có LogLoss thấp hơn vào tháng 11, cao hơn một chút vào tháng 12 và tháng 1.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 7B</small></footer>
+</div>
+</div>
+<details><summary>Văn bản trang 24 / 28</summary><p>PHẦN 04 · PHỤ LỤC · KIỂM ĐỊNH XÁC SUẤT
+Hiệu chỉnh xác suất theo tháng
+Kiểm tra LogLoss và độ dốc hiệu chỉnh của LightGBM-b và LightGBM-u trong từng tháng Locked Test.
+Tháng LogLoss · b LogLoss · u Độ dốc · b Độ dốc · u
+2022-11 0,04440 0,04428 0,986 1,015
+2022-12 0,03960 0,03982 1,011 1,044
+2023-01 0,03585 0,03586 1,010 1,069
+Độ dốc lý tưởng là  1 . LightGBM-u có LogLoss thấp hơn vào tháng 11, cao hơn một chút vào tháng 12 và tháng 1.
+Notebook 16  · Bước 7B</p></details>
+</section>
+
 </article>
 <article id="understanding-data" aria-labelledby="understanding-data-title">
 <h2 id="understanding-data-title" class="part-title">01 · Hiểu dữ liệu</h2>
@@ -1679,44 +1803,6 @@ Mốc tỷ lệ mua 0,00938 1,07× —
 LightGBM-b  dùng cấu hình 400 cây, 31 lá, learning rate 0,05 và λ L2 = 5.
 Notebook 16  · Bước 2 · cấu hình và giao thức · Kết quả đã báo cáo trên  main ba10760</p></details>
 </section>
-<section id="slide-16" aria-label="Trang 17" data-slide="17" data-title="Kiểm tra độ nhạy theo độ trễ DIALOG">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG DIALOG</p><h2>Kiểm tra độ nhạy theo độ trễ DIALOG</h2><p class="h1-deck">Audit H=1 trên Validation cho thấy tín hiệu DIALOG gần cutoff là hành vi thật, giảm đều khi lùi 7 và 14 ngày.</p></header>
-<div class="h1-body">
-<div class="audit-layout"><div class="result-panel audit-list"><p><strong>Bước 3 · Val 09–10/2022 (75 biến TRX + 3 DIALOG)</strong></p><div class="audit-row"><strong>0 ngày</strong><span>PR-AUC <strong>0,04205</strong> · Lift@1% <strong>9,16×</strong> (sát cutoff Moscow)</span></div><div class="audit-row"><strong>7 ngày</strong><span>PR-AUC <strong>0,03727</strong> · Lift@1% <strong>7,50×</strong> (bỏ 7 ngày cuối)</span></div><div class="audit-row"><strong>14 ngày</strong><span>PR-AUC <strong>0,03315</strong> · Lift@1% <strong>6,68×</strong> (bỏ 14 ngày cuối)</span></div></div><div><div class="h1-card"><h3>Kết luận Bước 3</h3><p>Lùi 7–14 ngày làm PR-AUC giảm dần nhưng vẫn giữ tín hiệu mạnh — không phải rò rỉ biên cutoff.</p></div><div class="h1-card"><h3>Kiểm tra lại sau chọn 119 biến (Val 09)</h3><p><code>lag_0d</code>: PR-AUC <strong>0,04657</strong> (<strong>9,57×</strong>, ROC 0,7859) → <code>lag_7d</code>: PR-AUC <strong>0,04450</strong> (<strong>9,17×</strong>, ROC 0,7775).</p></div></div></div>
-</div>
-<footer><p class="h1-insight">Tín hiệu DIALOG sát cutoff mang giá trị dự báo thật và vẫn bền vững trên tập 119 biến đã chọn.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/3d61fc1/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3 và 4B.4</small></footer>
-</div>
-</div>
-<details><summary>Văn bản trang 17 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG DIALOG
-Kiểm tra độ nhạy theo độ trễ DIALOG
-• Bước 3 (Val 09–10/2022, 75 biến): lag_0d PR-AUC 0,04205 (9,16×) → lag_7d 0,03727 (7,50×) → lag_14d 0,03315 (6,68×).
-• Kiểm tra lại sau chọn 119 biến (Val 09/2022): lag_0d PR-AUC 0,04657 (9,57×) → lag_7d 0,04450 (9,17×).</p></details>
-</section>
-<section id="slide-17" aria-label="Trang 18" data-slide="18" data-title="Kiểm chứng cutoff và thâm niên giao dịch">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG ĐỘ BỀN</p><h2>Kiểm chứng cutoff và thâm niên giao dịch</h2><p class="h1-deck">Hai phép đối chiếu chạy trên Val 09–10/2022.</p></header>
-<div class="h1-body">
-<div class="result-panel">
-<table class="h1-table" aria-label="Thiết kế kiểm tra múi giờ và thâm niên TRX">
-<thead><tr><th scope="col">Đối chiếu</th><th scope="col">Phương án gốc</th><th scope="col">Phương án đối chứng</th><th scope="col">Yếu tố thay đổi</th></tr></thead>
-<tbody>
-<tr><th scope="row">Cutoff TRX</th><td>00:00 Moscow</td><td>00:00 UTC</td><td>Các giao dịch ở ranh giới 3 giờ</td></tr>
-<tr><th scope="row">Thâm niên TRX</th><td>Thâm niên gốc</td><td>Chặn tối đa 365 ngày</td><td>Hai cấu hình mở rộng có 113 biến</td></tr>
-</tbody></table></div>
-</div>
-<footer><p class="h1-insight">Notebook ghi PR-AUC, Lift@1% và ROC-AUC vào <strong>val_verification_audits.csv</strong>. Kết quả bảng này chưa được lưu trong notebook.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3</small></footer>
-</div>
-</div>
-<details><summary>Văn bản trang 18 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG ĐỘ BỀN
-Kiểm chứng cutoff và thâm niên giao dịch
-Hai phép đối chiếu chạy trên Val 09–10/2022.
-Giờ Moscow và UTC Giữ các biến TRX của LightGBM-b. Đổi mốc cắt để kiểm tra ảnh hưởng của các giao dịch nằm trong chênh lệch 3 giờ. Thâm niên gốc và cap365 So sánh LightGBM-b khi bổ sung tuổi lịch sử TRX thô hoặc chặn ở 365 ngày. Hai cấu hình mở rộng đều có 113 biến.
-Notebook ghi PR-AUC, Lift@1% và ROC-AUC vào  val_verification_audits.csv . Kết quả bảng này chưa được lưu trong notebook.
-Notebook 16  · Bước 3</p></details>
-</section>
 <section id="slide-18" aria-label="Trang 19" data-slide="19" data-title="Bốn nhóm biến được thử cho LightGBM-u">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
@@ -1844,88 +1930,6 @@ LightGBM-u 119 0,04588 11,62× 8,85%
 Δ PR-AUC +0,00574 KTC 95% [0,00262 đến 0,00925]. Δ Lift@1% +1,67× KTC 95% [0,72× đến 2,85×].
 Khoảng tin cậy dùng  500 bootstrap ghép cặp theo khách  trên điểm dự báo đã bình quân qua seed, nên hiệu số có thể khác chênh lệch trực tiếp trong bảng.
 Notebook 16  · Bước 7A–7B</p></details>
-</section>
-<section id="slide-22" aria-label="Trang 23" data-slide="23" data-title="Hiệu năng theo từng nhóm khách">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · PHÂN TÍCH LÁT CẮT</p><h2>Hiệu năng theo từng nhóm khách</h2><p class="h1-deck">Gộp ba tháng Locked Test, bình quân điểm qua seed trước khi tính chỉ số. Top 1% được tính trong mỗi nhóm.</p></header>
-<div class="h1-body">
-<div class="result-legend"><span style="--series:#173246">LightGBM-b</span><span style="--series:#0d887e">LightGBM-u</span></div><div class="result-charts">
-<figure class="result-panel">
-<figcaption>PR-AUC theo nhóm khách</figcaption>
-<div class="result-plot" style="--plot-height:12.75cqw">
-<div class="result-axis" aria-hidden="true"><span>0,20</span><span>0,15</span><span>0,10</span><span>0,05</span><span>0,00</span></div>
-<div class="result-groups" style="--groups:4">
-<div class="result-group"><div class="result-bar" style="--series:#173246;--height:76.220%" aria-label="0 TRX + có DIALOG · LightGBM-b · 0,152"><span>0,152</span></div><div class="result-bar" style="--series:#0d887e;--height:85.095%" aria-label="0 TRX + có DIALOG · LightGBM-u · 0,170"><span>0,170</span></div><span class="result-label">0 TRX + có DIALOG</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:20.310%" aria-label="Cold-start · LightGBM-b · 0,041"><span>0,041</span></div><div class="result-bar" style="--series:#0d887e;--height:20.660%" aria-label="Cold-start · LightGBM-u · 0,041"><span>0,041</span></div><span class="result-label">Cold-start</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:26.970%" aria-label="Đã từng mua · LightGBM-b · 0,054"><span>0,054</span></div><div class="result-bar" style="--series:#0d887e;--height:30.055%" aria-label="Đã từng mua · LightGBM-u · 0,060"><span>0,060</span></div><span class="result-label">Đã từng mua</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:16.225%" aria-label="Chưa từng mua · LightGBM-b · 0,032"><span>0,032</span></div><div class="result-bar" style="--series:#0d887e;--height:19.310%" aria-label="Chưa từng mua · LightGBM-u · 0,039"><span>0,039</span></div><span class="result-label">Chưa từng mua</span></div>
-</div>
-</div>
-</figure>
-<figure class="result-panel">
-<figcaption>Lift@1% theo nhóm khách</figcaption>
-<div class="result-plot" style="--plot-height:12.75cqw">
-<div class="result-axis" aria-hidden="true"><span>16</span><span>12</span><span>8</span><span>4</span><span>0</span></div>
-<div class="result-groups" style="--groups:4">
-<div class="result-group"><div class="result-bar" style="--series:#173246;--height:66.080%" aria-label="0 TRX + có DIALOG · LightGBM-b · 10,57×"><span>10,57×</span></div><div class="result-bar" style="--series:#0d887e;--height:44.053%" aria-label="0 TRX + có DIALOG · LightGBM-u · 7,05×"><span>7,05×</span></div><span class="result-label">0 TRX + có DIALOG</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:38.587%" aria-label="Cold-start · LightGBM-b · 6,17×"><span>6,17×</span></div><div class="result-bar" style="--series:#0d887e;--height:38.587%" aria-label="Cold-start · LightGBM-u · 6,17×"><span>6,17×</span></div><span class="result-label">Cold-start</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:27.552%" aria-label="Đã từng mua · LightGBM-b · 4,41×"><span>4,41×</span></div><div class="result-bar" style="--series:#0d887e;--height:28.413%" aria-label="Đã từng mua · LightGBM-u · 4,55×"><span>4,55×</span></div><span class="result-label">Đã từng mua</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:71.324%" aria-label="Chưa từng mua · LightGBM-b · 11,41×"><span>11,41×</span></div><div class="result-bar" style="--series:#0d887e;--height:82.815%" aria-label="Chưa từng mua · LightGBM-u · 13,25×"><span>13,25×</span></div><span class="result-label">Chưa từng mua</span></div>
-</div>
-</div>
-</figure>
-</div><div class="reference-cards"><div class="h1-card"><h3>0 TRX + có DIALOG</h3><p class="metric-value">55 lượt mua</p><p>Lift@1% giảm từ 10,57× xuống 7,05×.</p></div>
-<div class="h1-card"><h3>CHƯA TỪNG MUA</h3><p class="metric-value">13,25×</p><p>Lift@1% của LightGBM-u, từ mức 11,41×.</p></div>
-<div class="h1-card"><h3>COLD-START</h3><p class="metric-value">48 lượt mua</p><p>Lift@1% giữ ở mức 6,17×.</p></div></div>
-</div>
-<footer><p class="h1-insight">Ở nhóm <strong>0 TRX nhưng có DIALOG</strong>, PR-AUC tăng và Lift@1% giảm. Đây là kết quả theo lát cắt.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 7B</small></footer>
-</div>
-</div>
-<details><summary>Văn bản trang 23 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · PHÂN TÍCH LÁT CẮT
-Hiệu năng theo từng nhóm khách
-Gộp ba tháng Locked Test, bình quân điểm qua seed trước khi tính chỉ số. Top 1% được tính trong mỗi nhóm.
-Lát cắt Dòng khách–tháng PR-AUC b → u Lift@1% b → u
-Toàn bộ Locked Test 300.672 0,03999 → 0,04571 10,30× → 11,95×
-0 TRX nhưng có DIALOG trong 90 ngày 2.326 0,15244 → 0,17019 10,57× → 7,05×
-Cold-start 2.272 0,04062 → 0,04132 6,17× → 6,17×
-Đã từng mua 28.326 0,05394 → 0,06011 4,41× → 4,55×
-Chưa từng mua 272.346 0,03245 → 0,03862 11,41× → 13,25×
-Ở nhóm  0 TRX nhưng có DIALOG  (55 lượt mua), PR-AUC tăng nhưng Lift@1% giảm. Đây là kết quả theo lát cắt, chưa đo tác động riêng của DIALOG.
-Notebook 16  · Bước 7B</p></details>
-</section>
-<section id="slide-23" aria-label="Trang 24" data-slide="24" data-title="Hiệu chỉnh xác suất theo tháng">
-<div class="slide-frame h1-frame">
-<div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KIỂM ĐỊNH XÁC SUẤT</p><h2>Hiệu chỉnh xác suất theo tháng</h2><p class="h1-deck">Kiểm tra LogLoss và độ dốc hiệu chỉnh của LightGBM-b và LightGBM-u trong từng tháng Locked Test.</p></header>
-<div class="h1-body">
-<div class="result-legend"><span style="--series:#173246">LightGBM-b</span><span style="--series:#0d887e">LightGBM-u</span></div><div class="result-charts">
-<figure class="result-panel">
-<figcaption>LogLoss · thấp hơn là tốt hơn</figcaption>
-<div class="result-plot" style="--plot-height:19cqw">
-<div class="result-axis" aria-hidden="true"><span>0,060</span><span>0,045</span><span>0,030</span><span>0,015</span><span>0,000</span></div>
-<div class="result-groups" style="--groups:3">
-<div class="result-group"><div class="result-bar" style="--series:#173246;--height:74.000%" aria-label="11/2022 · LightGBM-b · 0,04440"><span>0,04440</span></div><div class="result-bar" style="--series:#0d887e;--height:73.800%" aria-label="11/2022 · LightGBM-u · 0,04428"><span>0,04428</span></div><span class="result-label">11/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:66.000%" aria-label="12/2022 · LightGBM-b · 0,03960"><span>0,03960</span></div><div class="result-bar" style="--series:#0d887e;--height:66.367%" aria-label="12/2022 · LightGBM-u · 0,03982"><span>0,03982</span></div><span class="result-label">12/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:59.750%" aria-label="01/2023 · LightGBM-b · 0,03585"><span>0,03585</span></div><div class="result-bar" style="--series:#0d887e;--height:59.767%" aria-label="01/2023 · LightGBM-u · 0,03586"><span>0,03586</span></div><span class="result-label">01/2023</span></div>
-</div>
-</div>
-</figure>
-<figure class="result-panel">
-<figcaption>Độ dốc hiệu chỉnh · mốc lý tưởng 1</figcaption>
-<div class="result-plot" style="--plot-height:19cqw">
-<div class="result-axis" aria-hidden="true"><span>1,2</span><span>0,9</span><span>0,6</span><span>0,3</span><span>0,0</span></div>
-<div class="result-groups" style="--groups:3">
-<span class="result-reference" style="--height:83.333%" aria-hidden="true"></span><div class="result-group"><div class="result-bar" style="--series:#173246;--height:82.127%" aria-label="11/2022 · LightGBM-b · 0,986"><span>0,986</span></div><div class="result-bar" style="--series:#0d887e;--height:84.578%" aria-label="11/2022 · LightGBM-u · 1,015"><span>1,015</span></div><span class="result-label">11/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:84.242%" aria-label="12/2022 · LightGBM-b · 1,011"><span>1,011</span></div><div class="result-bar" style="--series:#0d887e;--height:87.031%" aria-label="12/2022 · LightGBM-u · 1,044"><span>1,044</span></div><span class="result-label">12/2022</span></div><div class="result-group"><div class="result-bar" style="--series:#173246;--height:84.185%" aria-label="01/2023 · LightGBM-b · 1,010"><span>1,010</span></div><div class="result-bar" style="--series:#0d887e;--height:89.061%" aria-label="01/2023 · LightGBM-u · 1,069"><span>1,069</span></div><span class="result-label">01/2023</span></div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<footer><p class="h1-insight">Độ dốc lý tưởng là <strong>1</strong>. LightGBM-u có LogLoss thấp hơn vào tháng 11, cao hơn một chút vào tháng 12 và tháng 1.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 7B</small></footer>
-</div>
-</div>
-<details><summary>Văn bản trang 24 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · KIỂM ĐỊNH XÁC SUẤT
-Hiệu chỉnh xác suất theo tháng
-Kiểm tra LogLoss và độ dốc hiệu chỉnh của LightGBM-b và LightGBM-u trong từng tháng Locked Test.
-Tháng LogLoss · b LogLoss · u Độ dốc · b Độ dốc · u
-2022-11 0,04440 0,04428 0,986 1,015
-2022-12 0,03960 0,03982 1,011 1,044
-2023-01 0,03585 0,03586 1,010 1,069
-Độ dốc lý tưởng là  1 . LightGBM-u có LogLoss thấp hơn vào tháng 11, cao hơn một chút vào tháng 12 và tháng 1.
-Notebook 16  · Bước 7B</p></details>
 </section>
 <section id="slide-24" aria-label="Trang 25" data-slide="25" data-title="TreeSHAP của LightGBM-u trên Locked Test">
 <div class="slide-frame h1-frame">
