@@ -1638,19 +1638,17 @@ Notebook 16  · Bước 2 · cấu hình và giao thức · Kết quả đã bá
 <section id="slide-16" aria-label="Trang 17" data-slide="17" data-title="Kiểm tra độ nhạy theo độ trễ DIALOG">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG DIALOG</p><h2>Kiểm tra độ nhạy theo độ trễ DIALOG</h2><p class="h1-deck">Audit H=1 so sánh các cách dựng biến trước cutoff trên Validation.</p></header>
+<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG DIALOG</p><h2>Kiểm tra độ nhạy theo độ trễ DIALOG</h2><p class="h1-deck">Audit H=1 trên Validation cho thấy tín hiệu DIALOG gần cutoff là hành vi thật, giảm đều khi lùi 7 và 14 ngày.</p></header>
 <div class="h1-body">
-<div class="audit-layout"><div class="result-panel audit-list"><p><strong>DIALOG giữ lại trước mốc chấm điểm</strong></p><div class="audit-row"><strong>0 ngày</strong><span>Lấy sự kiện đến sát cutoff Moscow.</span></div><div class="audit-row"><strong>7 ngày</strong><span>Bỏ sự kiện DIALOG trong 7 ngày cuối trước cutoff.</span></div><div class="audit-row"><strong>14 ngày</strong><span>Bỏ sự kiện DIALOG trong 14 ngày cuối trước cutoff.</span></div></div><div><div class="h1-card"><h3>Val 09–10/2022</h3><p>Giữ bộ biến TRX và ba biến DIALOG trong cả ba cấu hình.</p></div><div class="h1-card"><h3>Kiểm tra lại</h3><p>Trên Val 09/2022, so sánh 0 và 7 ngày với tập biến đã chọn.</p></div></div></div>
+<div class="audit-layout"><div class="result-panel audit-list"><p><strong>Bước 3 · Val 09–10/2022 (75 biến TRX + 3 DIALOG)</strong></p><div class="audit-row"><strong>0 ngày</strong><span>PR-AUC <strong>0,04205</strong> · Lift@1% <strong>9,16×</strong> (sát cutoff Moscow)</span></div><div class="audit-row"><strong>7 ngày</strong><span>PR-AUC <strong>0,03727</strong> · Lift@1% <strong>7,50×</strong> (bỏ 7 ngày cuối)</span></div><div class="audit-row"><strong>14 ngày</strong><span>PR-AUC <strong>0,03315</strong> · Lift@1% <strong>6,68×</strong> (bỏ 14 ngày cuối)</span></div></div><div><div class="h1-card"><h3>Kết luận Bước 3</h3><p>Lùi 7–14 ngày làm PR-AUC giảm dần nhưng vẫn giữ tín hiệu mạnh — không phải rò rỉ biên cutoff.</p></div><div class="h1-card"><h3>Kiểm tra lại sau chọn 119 biến (Val 09)</h3><p><code>lag_0d</code>: PR-AUC <strong>0,04657</strong> (<strong>9,57×</strong>, ROC 0,7859) → <code>lag_7d</code>: PR-AUC <strong>0,04450</strong> (<strong>9,17×</strong>, ROC 0,7775).</p></div></div></div>
 </div>
-<footer><p class="h1-insight">Các bảng điểm audit của bước này không được lưu trong output của notebook trên GitHub.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3 và 4B.4</small></footer>
+<footer><p class="h1-insight">Tín hiệu DIALOG sát cutoff mang giá trị dự báo thật và vẫn bền vững trên tập 119 biến đã chọn.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/3d61fc1/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 3 và 4B.4</small></footer>
 </div>
 </div>
 <details><summary>Văn bản trang 17 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · KIỂM CHỨNG DIALOG
 Kiểm tra độ nhạy theo độ trễ DIALOG
-Audit H=1 so sánh các cách dựng biến trước cutoff trên Validation.
-Val 09–10/2022 Giữ bộ biến TRX và ba biến DIALOG. So sánh cutoff DIALOG tại 0, 7 và 14 ngày trước mốc chấm điểm. Kiểm tra lại sau chọn biến Trên Val 09/2022, so sánh 0 và 7 ngày với tập biến đã chọn để xem độ nhạy của cấu hình mở rộng.
-Các bảng điểm audit của bước này không được lưu trong output của notebook trên GitHub.
-Notebook 16  · Bước 3 và 4B.4</p></details>
+• Bước 3 (Val 09–10/2022, 75 biến): lag_0d PR-AUC 0,04205 (9,16×) → lag_7d 0,03727 (7,50×) → lag_14d 0,03315 (6,68×).
+• Kiểm tra lại sau chọn 119 biến (Val 09/2022): lag_0d PR-AUC 0,04657 (9,57×) → lag_7d 0,04450 (9,17×).</p></details>
 </section>
 <section id="slide-17" aria-label="Trang 18" data-slide="18" data-title="Kiểm chứng cutoff và thâm niên giao dịch">
 <div class="slide-frame h1-frame">
