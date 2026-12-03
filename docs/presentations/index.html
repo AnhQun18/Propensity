@@ -1737,19 +1737,49 @@ Notebook 16  · Bước 1 và 4A · Kết quả đã báo cáo trên  main ba107
 <section id="slide-19" aria-label="Trang 20" data-slide="20" data-title="Từ sàng lọc đến tập 119 biến">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · CHỌN LỌC ĐẶC TRƯNG</p><h2>Từ sàng lọc đến tập 119 biến</h2><p class="h1-deck">Val-Screen 07–09/2022 dùng để sàng lọc và xếp hạng. Val-Select 10/2022 dùng để khóa tập biến.</p></header>
+<header>
+<p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · CHỌN LỌC ĐẶC TRƯNG</p>
+<h2>Từ 460 biến ứng viên đến tập 119 biến</h2>
+<p class="h1-deck">Tách rạch ròi <strong>Val-Screen (07–09)</strong> để sàng lọc và <strong>Val-Select (10)</strong> để khóa số biến <code>K</code>.</p>
+</header>
 <div class="h1-body">
-<div class="reference-steps"><div class="h1-card"><span class="step-index">01</span><h3>Sàng lọc nhóm biến</h3><p>Val-Screen 07–09. Giữ base + U1 + U2, với 298 biến ứng viên.</p></div><span class="step-arrow" aria-hidden="true">→</span><div class="h1-card"><span class="step-index">02</span><h3>Lọc dịch chuyển và xếp hạng</h3><p>Adversarial AUC 1,0000 → 0,7236. Xếp hạng bằng PI và gain, rồi lọc tương quan ≥ 0,96.</p></div><span class="step-arrow" aria-hidden="true">→</span><div class="h1-card"><span class="step-index">03</span><h3>Chốt danh sách 119 biến</h3><p>Val-Select tháng 10. Dùng quy tắc 1 SE với mức Lift@1% ít nhất 95% cấu hình tốt nhất.</p></div></div>
+<div style="display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:stretch;gap:8px;">
+<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-top:4px solid #0E192D;border-radius:12px;padding:18px 18px 16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<span style="background:#0E192D;color:#FFF;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">01 · GATE KHỐI</span>
+<strong style="color:#0E192D;font-size:13px;">460 &rarr; 298</strong>
 </div>
-<footer><p class="h1-insight">Ngưỡng dừng Adversarial AUC là <strong>0,65</strong>. Một vòng lọc cũng có thể dừng vì chạm giới hạn số bước hoặc số biến tối thiểu.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 4A–4B · Kết quả đã báo cáo trên <a href="https://github.com/AnhQun18/Propensity/blob/ba107602511eea0fdfcb9b9d7ed29f5d3823d5fa/presentations/All%20MBD%20mini.html" target="_blank" rel="noopener">main ba10760</a></small></footer>
+<h3 style="margin:0 0 8px;font-size:18px;color:#0E192D;">Sàng lọc nhóm biến</h3>
+<p style="margin:0;font-size:14.5px;line-height:1.45;color:#334155;">Kiểm định Paired Bootstrap trên <code>07–09</code>: nhận <strong>base + U1 + U2</strong>, loại <code>U3</code> &amp; <code>U4</code>.</p>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:20px;font-weight:700;">&rarr;</div>
+<div style="background:#F0FDFA;border:1px solid #99F6E4;border-top:4px solid #0D9488;border-radius:12px;padding:18px 18px 16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<span style="background:#0D9488;color:#FFF;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">02 · CHỐNG DRIFT</span>
+<strong style="color:#0F766E;font-size:13px;">298 &rarr; 119</strong>
+</div>
+<h3 style="margin:0 0 8px;font-size:18px;color:#0E192D;">Lọc drift &amp; khử trùng</h3>
+<p style="margin:0;font-size:14.5px;line-height:1.45;color:#334155;">Adversarial loại <strong>45</strong> biến drift (<code>AUC 1,00 &rarr; 0,72</code>), xếp hạng PI + Gain và lọc <code>|r| &ge; 0,96</code>.</p>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:20px;font-weight:700;">&rarr;</div>
+<div style="background:#FFFBEB;border:1px solid #FDE68A;border-top:4px solid #D97706;border-radius:12px;padding:18px 18px 16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<span style="background:#D97706;color:#FFF;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">03 · KHÓA K</span>
+<strong style="color:#B45309;font-size:13px;">K = 119 (&gt; 112)</strong>
+</div>
+<h3 style="margin:0 0 8px;font-size:18px;color:#0E192D;">Chốt tập biến cuối</h3>
+<p style="margin:0;font-size:14.5px;line-height:1.45;color:#334155;">Trên <code>Val-Select 10</code>, khóa <strong>119 biến</strong> theo quy tắc 1-SE (<code>PR-AUC 0,04683</code> · <code>Lift@1% 10,94&times;</code>).</p>
+</div>
+</div>
+</div>
+<footer><p class="h1-insight">Tách biệt hoàn toàn: <strong>07–09</strong> chọn biến, <strong>10</strong> khóa K, <strong>11–01/2023</strong> kiểm thử độc lập.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 4A &amp; 4B</small></footer>
 </div>
 </div>
 <details><summary>Văn bản trang 20 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · CHỌN LỌC ĐẶC TRƯNG
-Từ sàng lọc đến tập 119 biến
-Val-Screen 07–09/2022 dùng để sàng lọc và xếp hạng. Val-Select 10/2022 dùng để khóa tập biến.
-Sàng lọc U1–U4 Giữ nhóm khi ΔPR-AUC &gt; 1,28 × SE và cận dưới KTC của ΔLift@1% ≥ −0,35×. Bản main ghi nhận 298 biến ứng viên. Lọc dịch chuyển Loại biến thiếu, hằng và proxy theo tháng. Adversarial AUC 04 vs 09/2022 được báo cáo giảm từ 1,0000 xuống 0,7236. Xếp hạng và khử trùng Trọng số 55% PI theo PR-AUC, 25% gain, 20% PI theo Lift@1%. Lọc biến có |Spearman| ≥ 0,96. Khóa K trên tháng 10 Chọn K nhỏ nhất trong 1 SE của PR-AUC tốt nhất và có Lift@1% ≥ 95% cấu hình đó. K được báo cáo là 119.
-Ngưỡng dừng Adversarial AUC là  0,65 . Một vòng lọc cũng có thể dừng vì chạm giới hạn số bước hoặc số biến tối thiểu.
-Notebook 16  · Bước 4A–4B · Kết quả đã báo cáo trên  main ba10760</p></details>
+Từ 460 biến ứng viên đến tập 119 biến
+• 01 Gate khối (Val-Screen 07–09): Giữ base + U1 + U2 (298 biến), loại U3 và U4.
+• 02 Chống drift &amp; khử trùng: Adversarial loại 45 biến drift (AUC 1,00 → 0,72), chấm PI + Gain và lọc |Spearman| ≥ 0,96 còn 119 biến.
+• 03 Khóa K (Val-Select 10): Chốt K = 119 (&gt; 112 Baseline), PR-AUC = 0,04683, Lift@1% = 10,94×.</p></details>
 </section>
 <section id="slide-20" aria-label="Trang 21" data-slide="21" data-title="Chọn cấu hình LightGBM-u trên Val-Tune">
 <div class="slide-frame h1-frame">
