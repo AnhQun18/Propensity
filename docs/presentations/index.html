@@ -1304,42 +1304,37 @@ Tổng quan dữ liệu MBD-mini (31/12/2020 – 31/01/2023 · 100.224 khách h�
 • GEO (Hành vi): client_id · event_time · geohash_4 · geohash_5 · geohash_6 — 66.295.724 dòng (72,41% khách hàng)
 • DIALOG (Hành vi): client_id · event_time · embedding — 217.205 dòng (46,22% khách hàng)</p></details>
 </section>
-<section id="slide-3" aria-label="Trang 3" data-slide="3" data-title="Dự báo mua hàng trong một tháng">
+<section id="slide-3" aria-label="Trang 3" data-slide="3" data-title="Khung thời gian dữ liệu và các giai đoạn đánh giá">
 <div class="slide-frame h1-frame">
-<div class="h1-content period-content">
-<header><p class="h1-kicker">PHẦN 01 · HIỂU DỮ LIỆU · MỐC DỰ BÁO</p><h2>Dự báo mua hàng trong một tháng</h2></header>
-<div class="h1-body period-body">
-  <figure class="period-chart">
-    <figcaption><strong>Khung thời gian dữ liệu và các giai đoạn đánh giá</strong><span>Ba nguồn sự kiện kết thúc ngày 31/12/2022</span></figcaption>
-    <div class="period-row" aria-hidden="true">
-      <span></span>
-      <div class="period-axis">
-        <span style="--at:0.13%">01/2021</span>
-        <span style="--at:23.88%">07/2021</span>
-        <span style="--at:48.03%">01/2022</span>
-        <span style="--at:71.78%">07/2022</span>
-        <span style="--at:95.93%">01/2023</span>
-      </div>
-    </div>
-      <div class="period-row"><strong>TRX</strong><div class="period-track"><span class="period-bar period-events" style="--from:0.00%;--to:95.93%">Từ 31/12/2020</span></div></div>
-      <div class="period-row"><strong>DIALOG</strong><div class="period-track"><span class="period-bar period-events" style="--from:5.38%;--to:95.93%">Từ 10/02/2021</span></div></div>
-      <div class="period-row"><strong>GEO</strong><div class="period-track"><span class="period-bar period-events" style="--from:45.28%;--to:95.93%">Từ 11/12/2021</span></div></div>
-      <div class="period-row"><strong>Nhãn mua</strong><div class="period-track"><span class="period-bar period-labels" style="--from:52.10%;--to:100.00%">02/2022–01/2023</span></div></div>
-    <dl class="period-key">
-      <div class="period-burn"><dt>02–03/2022</dt><dd>Tích lũy lịch sử</dd></div>
-      <div class="period-train"><dt>04–08/2022</dt><dd>Train cho kỳ Val đầu</dd></div>
-      <div class="period-val"><dt>09–10/2022</dt><dd>Val baseline</dd></div>
-      <div class="period-test"><dt>11/2022–01/2023</dt><dd>Locked Test</dd></div>
-    </dl>
-  </figure>
+<div class="h1-content">
+<header>
+<p class="h1-kicker">PHẦN 01 · HIỂU DỮ LIỆU · KHUNG THỜI GIAN</p>
+<h2>Khung thời gian dữ liệu &amp; các giai đoạn đánh giá (H = 1)</h2>
+<p class="h1-deck">Ba nguồn sự kiện kết thúc ngày <strong>31/12/2022</strong>; dự báo mua hàng tháng kế tiếp (<code>lag = 0</code>, không vùng cách ly).</p>
+</header>
+<div class="h1-body">
+<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px 20px;margin-bottom:14px;">
+<div style="display:grid;grid-template-columns:110px 1fr;row-gap:10px;align-items:center;font-size:14px;">
+<strong style="color:#0E192D;">TRX</strong>
+<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;width:95%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 31/12/2020 &rarr; 31/12/2022</div></div>
+<strong style="color:#0E192D;">DIALOG</strong>
+<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:5%;width:90%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 10/02/2021 &rarr; 31/12/2022</div></div>
+<strong style="color:#0E192D;">GEO</strong>
+<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#99F6E4;color:#0F766E;font-weight:700;height:100%;margin-left:46%;width:49%;padding-left:12px;display:flex;align-items:center;font-size:13px;">Từ 11/12/2021 &rarr; 31/12/2022</div></div>
+<strong style="color:#0E192D;">Nhãn mua</strong>
+<div style="background:#E2E8F0;border-radius:999px;height:26px;position:relative;overflow:hidden;"><div style="background:#DBEAFE;color:#1E40AF;font-weight:700;height:100%;margin-left:54%;width:46%;justify-content:center;display:flex;align-items:center;font-size:13px;">02/2022 – 01/2023 (12 tháng)</div></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+<div style="background:#F1F5F9;border-top:4px solid #64748B;border-radius:10px;padding:12px 14px;"><strong style="color:#0E192D;font-size:15px;">02–03/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#475569;"><strong>Burn-in:</strong> Phủ đủ 90d GEO &amp; lịch sử <code>prior</code></p></div>
+<div style="background:#ECFDF5;border-top:4px solid #059669;border-radius:10px;padding:12px 14px;"><strong style="color:#065F46;font-size:15px;">04–08/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#047857;"><strong>Train rolling:</strong> Mở rộng dần <code>04..m-1</code></p></div>
+<div style="background:#EFF6FF;border-top:4px solid #2563EB;border-radius:10px;padding:12px 14px;"><strong style="color:#1E40AF;font-size:15px;">09–10/2022</strong><p style="margin:4px 0 0;font-size:13px;color:#1D4ED8;"><strong>Validation:</strong> Chọn biến, khóa K &amp; tuning</p></div>
+<div style="background:#FFFBEB;border-top:4px solid #D97706;border-radius:10px;padding:12px 14px;"><strong style="color:#B45309;font-size:15px;">11/2022–01/2023</strong><p style="margin:4px 0 0;font-size:13px;color:#B45309;"><strong>Locked Test:</strong> Đánh giá độc lập 1 lần</p></div>
 </div>
 </div>
 </div>
-<details><summary>Văn bản trang 3 / 28</summary><p>PHẦN 01 · HIỂU DỮ LIỆU · MỐC DỰ BÁO
-Dự báo mua hàng trong một tháng
-TRX: 31/12/2020–31/12/2022. DIALOG: 10/02/2021–31/12/2022. GEO: 11/12/2021–31/12/2022.
-Nhãn mua theo tháng: 02/2022–01/2023.
-02–03/2022: Tích lũy lịch sử. 04–08/2022: Train cho kỳ Val đầu. 09–10/2022: Val baseline. 11/2022–01/2023: Locked Test.</p></details>
+</div>
+<details><summary>Văn bản trang 3 / 28</summary><p>Khung thời gian dữ liệu và các giai đoạn đánh giá (H=1): TRX từ 31/12/2020, DIALOG từ 10/02/2021, GEO từ 11/12/2021, nhãn mua 02/2022–01/2023. Burn-in 02–03/2022, Train rolling 04–08/2022, Validation 09–10/2022, Locked Test 11/2022–01/2023.</p></details>
 </section>
 <section id="slide-4" aria-label="Trang 4" data-slide="4" data-title="Tỷ lệ mua và mua quay lại theo tháng">
 <div class="slide-frame">
@@ -1769,30 +1764,42 @@ Từ 460 biến ứng viên đến tập 119 biến
 • 02 Chống drift &amp; khử trùng: Adversarial loại 45 biến drift (AUC 1,00 → 0,72), chấm PI + Gain và lọc |Spearman| ≥ 0,96 còn 119 biến.
 • 03 Khóa K (Val-Select 10): Chốt K = 119 (&gt; 112 Baseline), PR-AUC = 0,04683, Lift@1% = 10,94×.</p></details>
 </section>
-<section id="slide-20" aria-label="Trang 21" data-slide="21" data-title="Chọn cấu hình LightGBM-u trên Val-Tune">
+<section id="slide-20" aria-label="Trang 23" data-slide="23" data-title="Chọn cấu hình LightGBM-u trên Val-Tune">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
-<header><p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KHÓA CẤU HÌNH</p><h2>Chọn cấu hình LightGBM-u trên Val-Tune</h2><p class="h1-deck">So sánh 3 LightGBM và 3 CatBoost trên 08–10/2022, cùng tập 119 biến. Xếp theo PR-AUC, rồi Lift@1%.</p></header>
+<header>
+<p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KHÓA CẤU HÌNH</p>
+<h2>Chọn cấu hình đơn LightGBM-u trên Val-Tune (08–10/2022)</h2>
+<p class="h1-deck">Đấu loại <strong>6 cấu hình</strong> (3 LightGBM vs 3 CatBoost) trên cùng <strong>119 biến</strong> — chọn 1 mô hình đơn tốt nhất.</p>
+</header>
 <div class="h1-body">
-<div class="reference-cards"><div class="h1-card"><h3>PR-AUC · VAL-TUNE 08–10</h3><p class="metric-value">0,05006</p><p>Đứng đầu trong 6 cấu hình thử nghiệm.</p></div>
-<div class="h1-card"><h3>LIFT@1% · VAL-TUNE 08–10</h3><p class="metric-value">10,26×</p><p>Đo hiệu quả tiếp cận nhóm 1% ưu tiên.</p></div>
-<div class="h1-card"><h3>ROC-AUC · VAL-TUNE 08–10</h3><p class="metric-value">0,79570</p><p>Độ dốc hiệu chỉnh 1,032.</p></div></div><div class="reference-strip"><p><strong>119 biến</strong>Tập biến đã khóa ở Val-Select tháng 10</p><p><strong>LightGBM-u</strong>20 lá · min_child_samples 120 · λ L2 30</p><p><strong>Early stopping và refit</strong>Tối đa 1.400 cây · 100 vòng kiên nhẫn · learning rate 0,03</p></div>
+<table style="width:100%;border-collapse:collapse;font-size:14.5px;border-radius:10px;overflow:hidden;">
+<thead>
+<tr style="background:#0E192D;color:#FFF;text-align:left;">
+<th style="padding:10px 12px;">Cấu hình (Val-Tune 08–10)</th><th style="padding:10px;">Họ</th><th style="padding:10px;">PR-AUC</th><th style="padding:10px;">Lift@1%</th><th style="padding:10px;">ROC-AUC</th><th style="padding:10px;">Cal_Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#CCFBF1;font-weight:700;color:#0E192D;">
+<td style="padding:10px 12px;">LGB_l20_mc120_lam30_lr03 <span style="background:#0D9488;color:#FFF;padding:2px 8px;border-radius:999px;font-size:11px;margin-left:6px;">CHAMPION</span></td>
+<td style="padding:10px;">lightgbm</td><td style="padding:10px;">0,05006</td><td style="padding:10px;">10,26&times;</td><td style="padding:10px;">0,79570</td><td style="padding:10px;">1,032</td>
+</tr>
+<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">CB_d6_l40_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04965</td><td style="padding:9px;">10,14&times;</td><td style="padding:9px;">0,79151</td><td style="padding:9px;">1,024</td></tr>
+<tr><td style="padding:9px 12px;">LGB_l45_mc80_lam15_lr03</td><td style="padding:9px;">lightgbm</td><td style="padding:9px;">0,04935</td><td style="padding:9px;">9,98&times;</td><td style="padding:9px;">0,79662</td><td style="padding:9px;">1,028</td></tr>
+<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">LGB_l31_mc100_lam25_lr03</td><td style="padding:9px;">lightgbm</td><td style="padding:9px;">0,04917</td><td style="padding:9px;">10,13&times;</td><td style="padding:9px;">0,79642</td><td style="padding:9px;">1,021</td></tr>
+<tr><td style="padding:9px 12px;">CB_d5_l25_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04909</td><td style="padding:9px;">10,06&times;</td><td style="padding:9px;">0,79092</td><td style="padding:9px;">1,024</td></tr>
+<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">CB_d6_l25_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04880</td><td style="padding:9px;">10,19&times;</td><td style="padding:9px;">0,79103</td><td style="padding:9px;">1,006</td></tr>
+</tbody>
+</table>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;">
+<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">119 biến</strong><br>Khóa cố định từ Val-Select 10</div>
+<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">20 lá &middot; min_child 120 &middot; &lambda;=30</strong><br>Chống overfit tốt nhất ở Top 1%</div>
+<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">Early stopping + Full refit</strong><br>Max 1.400 cây &middot; lr = 0,03</div>
 </div>
-<footer><p class="h1-insight"><strong>Cấu hình được chọn</strong> LGB_l20_mc120_lam30_lr03. Khóa cấu hình trước khi mở Locked Test.</p><small class="h1-source"><a href="https://github.com/AnhQun18/Propensity/blob/0bd74fffd455569795072860d2bfd560099416f6/notebooks/16_h1_baseline_to_update_colab.ipynb" target="_blank" rel="noopener">Notebook 16</a> · Bước 2 và 5 · Kết quả đã báo cáo trên <a href="https://github.com/AnhQun18/Propensity/blob/ba107602511eea0fdfcb9b9d7ed29f5d3823d5fa/presentations/All%20MBD%20mini.html" target="_blank" rel="noopener">main ba10760</a></small></footer>
 </div>
 </div>
-<details><summary>Văn bản trang 21 / 28</summary><p>PHẦN 03 · MÔ HÌNH H=1 · KHÓA CẤU HÌNH
-Chọn cấu hình LightGBM-u trên Val-Tune
-So sánh 3 LightGBM và 3 CatBoost trên 08–10/2022, cùng tập 119 biến. Xếp theo PR-AUC, rồi Lift@1%.
-Cấu hình PR-AUC Lift@1% ROC-AUC
-LightGBM-u · LGB_l20_mc120_lam30_lr03 0,05006 10,26× 0,79570
-CB_d6_l40_lr03 0,04965 10,14× 0,79151
-LGB_l45_mc80_lam15_lr03 0,04935 9,98× 0,79662
-LGB_l31_mc100_lam25_lr03 0,04917 10,13× 0,79642
-CB_d5_l25_lr03 0,04909 10,06× 0,79092
-CB_d6_l25_lr03 0,04880 10,19× 0,79103
-20 lá · min_child_samples 120 · λ L2 30 · learning rate 0,03.  Tối đa 1.400 cây, dừng sớm 100 vòng trên m−1 rồi refit trên toàn bộ 04/2022 đến m−1.
-Notebook 16  · Bước 2 và 5 · Kết quả đã báo cáo trên  main ba10760</p></details>
+</div>
+<details><summary>Văn bản trang 23 / 28</summary><p>Chọn cấu hình đơn LightGBM-u trên Val-Tune (08–10/2022): LGB_l20_mc120_lam30_lr03 dẫn đầu 6 cấu hình với PR-AUC 0,05006, Lift@1% 10,26×, ROC-AUC 0,79570, Cal_Slope 1,032.</p></details>
 </section>
 <section id="slide-21" aria-label="Trang 22" data-slide="22" data-title="LightGBM-u cải thiện trên Locked Test">
 <div class="slide-frame h1-frame">
