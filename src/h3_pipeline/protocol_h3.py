@@ -35,12 +35,20 @@ def load_h3_spec(spec_path: Path) -> dict[str, Any]:
 def validate_h3_schedule(spec: dict[str, Any]) -> None:
     """Enforce zero OOT leakage across all validation and test schedules."""
     quarantine = set(spec.get("quarantined_months", OOT_QUARANTINED_MONTHS))
+    burn_in = set(spec.get("burn_in_months", ()))
+    if spec.get("evaluation_mode") == "oot_full_clients":
+        oot_period = set(spec.get("oot_period_months", ()))
+        locked = spec["oot_test_schedule"]
+        if len(locked) != 1 or str(locked[0]["eval_month"]) not in oot_period.intersection(quarantine):
+            raise AssertionError("Expected one locked evaluation snapshot inside the quarantined OOT period")
     horizon = int(spec["horizon"])
     assert horizon == 3, f"Expected horizon=3, got {horizon}"
 
     for entry in spec["val_schedule"]:
         ev = str(entry["eval_month"])
         tr_ms = [str(m) for m in entry["train_months"]]
+        if burn_in.intersection([ev, *tr_ms]):
+            raise AssertionError(f"BURN-IN overlap in validation {ev}")
         if ev in quarantine:
             raise AssertionError(f"OOT LEAKAGE: val eval_month {ev} overlaps OOT/quarantine {sorted(quarantine)}")
         for tm in tr_ms:
@@ -56,6 +64,8 @@ def validate_h3_schedule(spec: dict[str, Any]) -> None:
         for entry in spec[sched_key]:
             ev = str(entry["eval_month"])
             tr_ms = [str(m) for m in entry["train_months"]]
+            if burn_in.intersection([ev, *tr_ms]):
+                raise AssertionError(f"BURN-IN overlap in {sched_key} {ev}")
             for tm in tr_ms:
                 if tm in quarantine:
                     raise AssertionError(f"OOT LEAKAGE: {sched_key} train_month {tm} in quarantine {sorted(quarantine)}")

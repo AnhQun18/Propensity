@@ -1,0 +1,22 @@
+{
+  "spec_id": "h3_burnin1_oot_full_clients_v1",
+  "horizon": 3,
+  "target_col": "y_h3",
+  "evaluation_mode": "oot_full_clients",
+  "expected_clients": 100224,
+  "burn_in_months": ["2022-02"],
+  "quarantined_months": ["2022-09", "2022-10", "2022-11", "2022-12", "2023-01"],
+  "oot_period_months": ["2022-11", "2022-12", "2023-01"],
+  "val_schedule": [
+    {"eval_month": "2022-06", "train_months": ["2022-03"]},
+    {"eval_month": "2022-07", "train_months": ["2022-03", "2022-04"]},
+    {"eval_month": "2022-08", "train_months": ["2022-03", "2022-04", "2022-05"]}
+  ],
+  "oot_test_schedule": [
+    {"eval_month": "2022-11", "train_months": ["2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08"]}
+  ],
+  "models": {"baseline": ["CatBoost_b", "LightGBM_b"], "update": ["CatBoost_u", "LightGBM_u"]},
+  "es_rounds": 100,
+  "seed": 42,
+  "bootstrap_replicates": 1000
+}

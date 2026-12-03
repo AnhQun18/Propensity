@@ -20,6 +20,23 @@ from h3_pipeline.protocol_h3 import (
 
 
 class TestH3LeakageGuards(unittest.TestCase):
+    def test_h3_burnin1_oot_spec_valid(self) -> None:
+        spec = load_h3_spec(REPO_ROOT / "src" / "configs" / "h3_burnin1_oot_spec.json")
+        self.assertEqual(spec["evaluation_mode"], "oot_full_clients")
+        self.assertEqual(spec["burn_in_months"], ["2022-02"])
+        self.assertEqual([row["eval_month"] for row in spec["val_schedule"]], ["2022-06", "2022-07", "2022-08"])
+        self.assertEqual(spec["oot_test_schedule"][0]["eval_month"], "2022-11")
+        self.assertEqual(spec["models"], {
+            "baseline": ["CatBoost_b", "LightGBM_b"], "update": ["CatBoost_u", "LightGBM_u"],
+        })
+        for schedule in ("val_schedule", "oot_test_schedule"):
+            rows = [{**spec[schedule][0], "train_months": ["2022-02"]}]
+            with self.assertRaisesRegex(AssertionError, "BURN-IN"):
+                validate_h3_schedule({**spec, schedule: rows})
+        invalid = [{"eval_month": "2022-08", "train_months": ["2022-06"]}]
+        with self.assertRaisesRegex(AssertionError, "EMBARGO LEAKAGE"):
+            validate_h3_schedule({**spec, "val_schedule": invalid})
+
     def test_h3_spec_passes_zero_oot_leakage(self) -> None:
         spec = load_h3_spec(REPO_ROOT / "src" / "configs" / "h3_propensity_spec.json")
         self.assertEqual(spec["horizon"], 3)
