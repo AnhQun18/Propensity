@@ -1806,42 +1806,62 @@ Từ 460 biến ứng viên đến tập 119 biến
 • 02 Chống drift &amp; khử trùng: Adversarial loại 45 biến drift (AUC 1,00 → 0,72), chấm PI + Gain và lọc |Spearman| ≥ 0,96 còn 119 biến.
 • 03 Khóa K (Val-Select 10): Chốt K = 119 (&gt; 112 Baseline), PR-AUC = 0,04683, Lift@1% = 10,94×.</p></details>
 </section>
-<section id="slide-20" aria-label="Trang 23" data-slide="23" data-title="Chọn cấu hình LightGBM-u trên Val-Tune">
+<section id="slide-20" aria-label="Trang 19" data-slide="19" data-title="Chọn cấu hình LightGBM-u trên Val-Tune">
 <div class="slide-frame h1-frame">
 <div class="h1-content">
 <header>
 <p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KHÓA CẤU HÌNH</p>
-<h2>Chọn cấu hình đơn LightGBM-u trên Val-Tune (08–10/2022)</h2>
-<p class="h1-deck">Đấu loại <strong>6 cấu hình</strong> (3 LightGBM vs 3 CatBoost) trên cùng <strong>119 biến</strong> — chọn 1 mô hình đơn tốt nhất.</p>
+<h2>So sánh đại diện mỗi họ &amp; Chốt LightGBM-u (119 biến)</h2>
+<p class="h1-deck">Chọn <strong>1 cấu hình tốt nhất mỗi họ</strong> trên Val-Tune (08–10/2022) để đối chiếu trực tiếp với Baseline <code>LightGBM-b</code>.</p>
 </header>
 <div class="h1-body">
-<table style="width:100%;border-collapse:collapse;font-size:14.5px;border-radius:10px;overflow:hidden;">
-<thead>
-<tr style="background:#0E192D;color:#FFF;text-align:left;">
-<th style="padding:10px 12px;">Cấu hình (Val-Tune 08–10)</th><th style="padding:10px;">Họ</th><th style="padding:10px;">PR-AUC</th><th style="padding:10px;">Lift@1%</th><th style="padding:10px;">ROC-AUC</th><th style="padding:10px;">Cal_Slope</th>
-</tr>
-</thead>
-<tbody>
-<tr style="background:#CCFBF1;font-weight:700;color:#0E192D;">
-<td style="padding:10px 12px;">LGB_l20_mc120_lam30_lr03 <span style="background:#0D9488;color:#FFF;padding:2px 8px;border-radius:999px;font-size:11px;margin-left:6px;">CHAMPION</span></td>
-<td style="padding:10px;">lightgbm</td><td style="padding:10px;">0,05006</td><td style="padding:10px;">10,26&times;</td><td style="padding:10px;">0,79570</td><td style="padding:10px;">1,032</td>
-</tr>
-<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">CB_d6_l40_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04965</td><td style="padding:9px;">10,14&times;</td><td style="padding:9px;">0,79151</td><td style="padding:9px;">1,024</td></tr>
-<tr><td style="padding:9px 12px;">LGB_l45_mc80_lam15_lr03</td><td style="padding:9px;">lightgbm</td><td style="padding:9px;">0,04935</td><td style="padding:9px;">9,98&times;</td><td style="padding:9px;">0,79662</td><td style="padding:9px;">1,028</td></tr>
-<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">LGB_l31_mc100_lam25_lr03</td><td style="padding:9px;">lightgbm</td><td style="padding:9px;">0,04917</td><td style="padding:9px;">10,13&times;</td><td style="padding:9px;">0,79642</td><td style="padding:9px;">1,021</td></tr>
-<tr><td style="padding:9px 12px;">CB_d5_l25_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04909</td><td style="padding:9px;">10,06&times;</td><td style="padding:9px;">0,79092</td><td style="padding:9px;">1,024</td></tr>
-<tr style="background:#F8FAFC;"><td style="padding:9px 12px;">CB_d6_l25_lr03</td><td style="padding:9px;">catboost</td><td style="padding:9px;">0,04880</td><td style="padding:9px;">10,19&times;</td><td style="padding:9px;">0,79103</td><td style="padding:9px;">1,006</td></tr>
-</tbody>
-</table>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;">
-<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">119 biến</strong><br>Khóa cố định từ Val-Select 10</div>
-<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">20 lá &middot; min_child 120 &middot; &lambda;=30</strong><br>Chống overfit tốt nhất ở Top 1%</div>
-<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;"><strong style="color:#5EEAD4;">Early stopping + Full refit</strong><br>Max 1.400 cây &middot; lr = 0,03</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px;">
+<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 20px;">
+<div style="font-size:14px;font-weight:700;color:#0E192D;margin-bottom:14px;">PR-AUC trên Validation</div>
+<div style="display:grid;gap:12px;">
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>LightGBM-b</strong> (112v)</span><strong>0,04332</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:74%;height:100%;background:#64748B;border-radius:999px;"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>CatBoost-u</strong> (<code>CB_d6_l40_lr03</code>, 119v)</span><strong>0,04965</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:94%;height:100%;background:#0E192D;border-radius:999px;"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:#0F766E;"><strong>LightGBM-u</strong> (<code>LGB_l20_mc120_lam30_lr03</code>, 119v)</span><strong style="color:#0D9488;">0,05006</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:97%;height:100%;background:#0D9488;border-radius:999px;"></div></div>
+</div>
+</div>
+</div>
+<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 20px;">
+<div style="font-size:14px;font-weight:700;color:#0E192D;margin-bottom:14px;">Lift@1% trên Validation</div>
+<div style="display:grid;gap:12px;">
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>LightGBM-b</strong> (112v)</span><strong>9,37&times;</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:76%;height:100%;background:#64748B;border-radius:999px;"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>CatBoost-u</strong> (<code>CB_d6_l40_lr03</code>, 119v)</span><strong>10,14&times;</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:93%;height:100%;background:#0E192D;border-radius:999px;"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:#0F766E;"><strong>LightGBM-u</strong> (<code>LGB_l20_mc120_lam30_lr03</code>, 119v)</span><strong style="color:#0D9488;">10,26&times;</strong></div>
+<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:97%;height:100%;background:#0D9488;border-radius:999px;"></div></div>
 </div>
 </div>
 </div>
 </div>
-<details><summary>Văn bản trang 23 / 28</summary><p>Chọn cấu hình đơn LightGBM-u trên Val-Tune (08–10/2022): LGB_l20_mc120_lam30_lr03 dẫn đầu 6 cấu hình với PR-AUC 0,05006, Lift@1% 10,26×, ROC-AUC 0,79570, Cal_Slope 1,032.</p></details>
+<div style="background:#0E192D;color:#E2E8F0;border-radius:10px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;">
+<span><strong style="color:#5EEAD4;">Chốt Champion:</strong> <code>LGB_l20_mc120_lam30_lr03</code> (20 lá &middot; min_child 120 &middot; &lambda;=30 &middot; lr=0,03)</span>
+<span>ROC-AUC <strong>0,79570</strong> &middot; Cal_Slope <strong>1,032</strong></span>
+</div>
+</div>
+</div>
+</div>
+<details><summary>Văn bản trang 19 / 28</summary><p>So sánh đại diện mỗi họ &amp; Chốt LightGBM-u (119 biến):
+• LightGBM-b (112v, Val 09–10): PR-AUC 0,04332 · Lift@1% 9,37×.
+• CatBoost-u (CB_d6_l40_lr03, 119v, Val-Tune 08–10): PR-AUC 0,04965 · Lift@1% 10,14×.
+• LightGBM-u (LGB_l20_mc120_lam30_lr03, 119v, Val-Tune 08–10): PR-AUC 0,05006 · Lift@1% 10,26× · ROC-AUC 0,79570 · Cal_Slope 1,032.</p></details>
 </section>
 <section id="slide-21" aria-label="Trang 22" data-slide="22" data-title="LightGBM-u cải thiện trên Locked Test">
 <div class="slide-frame h1-frame">
