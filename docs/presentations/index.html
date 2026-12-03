@@ -1811,43 +1811,53 @@ Từ 460 biến ứng viên đến tập 119 biến
 <div class="h1-content">
 <header>
 <p class="h1-kicker">PHẦN 03 · MÔ HÌNH H=1 · KHÓA CẤU HÌNH</p>
-<h2>So sánh đại diện mỗi họ &amp; Chốt LightGBM-u (119 biến)</h2>
-<p class="h1-deck">Chọn <strong>1 cấu hình tốt nhất mỗi họ</strong> trên Val-Tune (08–10/2022) để đối chiếu trực tiếp với Baseline <code>LightGBM-b</code>.</p>
+<h2>So sánh trung bình cộng qua các tháng Validation</h2>
+<p class="h1-deck">Đối chiếu <strong>1 cấu hình tốt nhất mỗi họ</strong> (<code>CatBoost-u</code>, <code>LightGBM-u</code> trên Val-Tune 08–10) với <code>LightGBM-b</code> (Val 09–10).</p>
 </header>
 <div class="h1-body">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px;">
-<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 20px;">
-<div style="font-size:14px;font-weight:700;color:#0E192D;margin-bottom:14px;">PR-AUC trên Validation</div>
-<div style="display:grid;gap:12px;">
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>LightGBM-b</strong> (112v)</span><strong>0,04332</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:74%;height:100%;background:#64748B;border-radius:999px;"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px;">
+<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 22px;">
+<div style="font-size:14.5px;font-weight:700;color:#0E192D;margin-bottom:14px;">PR-AUC (Trung bình cộng các tháng Val)</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:190px;padding-top:22px;border-bottom:1.5px solid #CBD5E1;">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#475569;margin-bottom:6px;">0,04332</strong>
+<div style="width:52%;height:72%;background:#64748B;border-radius:6px 6px 0 0;"></div>
 </div>
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>CatBoost-u</strong> (<code>CB_d6_l40_lr03</code>, 119v)</span><strong>0,04965</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:94%;height:100%;background:#0E192D;border-radius:999px;"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#0E192D;margin-bottom:6px;">0,04965</strong>
+<div style="width:52%;height:87%;background:#0E192D;border-radius:6px 6px 0 0;"></div>
 </div>
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:#0F766E;"><strong>LightGBM-u</strong> (<code>LGB_l20_mc120_lam30_lr03</code>, 119v)</span><strong style="color:#0D9488;">0,05006</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:97%;height:100%;background:#0D9488;border-radius:999px;"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#0D9488;margin-bottom:6px;">0,05006</strong>
+<div style="width:52%;height:90%;background:#0D9488;border-radius:6px 6px 0 0;"></div>
 </div>
 </div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;font-size:12.5px;margin-top:8px;color:#334155;">
+<span><strong>LightGBM-b</strong><br>112v</span>
+<span><strong>CatBoost-u</strong><br>119v</span>
+<span style="color:#0F766E;"><strong>LightGBM-u</strong><br>119v</span>
 </div>
-<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 20px;">
-<div style="font-size:14px;font-weight:700;color:#0E192D;margin-bottom:14px;">Lift@1% trên Validation</div>
-<div style="display:grid;gap:12px;">
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>LightGBM-b</strong> (112v)</span><strong>9,37&times;</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:76%;height:100%;background:#64748B;border-radius:999px;"></div></div>
 </div>
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span><strong>CatBoost-u</strong> (<code>CB_d6_l40_lr03</code>, 119v)</span><strong>10,14&times;</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:93%;height:100%;background:#0E192D;border-radius:999px;"></div></div>
+<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:18px 22px;">
+<div style="font-size:14.5px;font-weight:700;color:#0E192D;margin-bottom:14px;">Lift@1% (Trung bình cộng các tháng Val)</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:190px;padding-top:22px;border-bottom:1.5px solid #CBD5E1;">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#475569;margin-bottom:6px;">9,37&times;</strong>
+<div style="width:52%;height:74%;background:#64748B;border-radius:6px 6px 0 0;"></div>
 </div>
-<div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:#0F766E;"><strong>LightGBM-u</strong> (<code>LGB_l20_mc120_lam30_lr03</code>, 119v)</span><strong style="color:#0D9488;">10,26&times;</strong></div>
-<div style="background:#E2E8F0;border-radius:999px;height:14px;"><div style="width:97%;height:100%;background:#0D9488;border-radius:999px;"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#0E192D;margin-bottom:6px;">10,14&times;</strong>
+<div style="width:52%;height:87%;background:#0E192D;border-radius:6px 6px 0 0;"></div>
 </div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<strong style="font-size:13px;color:#0D9488;margin-bottom:6px;">10,26&times;</strong>
+<div style="width:52%;height:90%;background:#0D9488;border-radius:6px 6px 0 0;"></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;font-size:12.5px;margin-top:8px;color:#334155;">
+<span><strong>LightGBM-b</strong><br>112v</span>
+<span><strong>CatBoost-u</strong><br>119v</span>
+<span style="color:#0F766E;"><strong>LightGBM-u</strong><br>119v</span>
 </div>
 </div>
 </div>
@@ -1858,7 +1868,7 @@ Từ 460 biến ứng viên đến tập 119 biến
 </div>
 </div>
 </div>
-<details><summary>Văn bản trang 19 / 28</summary><p>So sánh đại diện mỗi họ &amp; Chốt LightGBM-u (119 biến):
+<details><summary>Văn bản trang 19 / 28</summary><p>So sánh trung bình cộng qua các tháng Validation:
 • LightGBM-b (112v, Val 09–10): PR-AUC 0,04332 · Lift@1% 9,37×.
 • CatBoost-u (CB_d6_l40_lr03, 119v, Val-Tune 08–10): PR-AUC 0,04965 · Lift@1% 10,14×.
 • LightGBM-u (LGB_l20_mc120_lam30_lr03, 119v, Val-Tune 08–10): PR-AUC 0,05006 · Lift@1% 10,26× · ROC-AUC 0,79570 · Cal_Slope 1,032.</p></details>
