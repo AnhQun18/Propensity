@@ -1,53 +1,48 @@
-# MBD-mini: Khám phá Dữ liệu, Phân tích Chuyên sâu & Mô hình Propensity Đa phương thức
+# MBD-mini — Dự đoán xu hướng mua sản phẩm
 
-LINK CANVA: [PROPENSITY](https://canva.link/yq4zss72ntwfh2v)
+Dự án xếp hạng khách hàng theo khả năng mua ít nhất một trong bốn sản phẩm ngân hàng, dựa trên lịch sử mua, giao dịch (`TRX`), vị trí (`GEO`) và hội thoại (`DIALOG`). MBD-mini có **100.224 khách hàng** và **12 tháng nhãn**, từ 02/2022 đến 01/2023. Hai chân trời dự báo chính là một tháng (`H=1`) và ba tháng (`H=3`).
 
-Repository tổng hợp toàn bộ quy trình nghiên cứu bài toán **Propensity đa phương thức** (`TRX`, `GEO`, `DIALOG`) trên bộ dữ liệu ngân hàng **MBD-mini** (`100.224` khách hàng × `12` tháng nhãn `02/2022–01/2023`), bao gồm: EDA hiểu dữ liệu, phân tích chuyên sâu, chuẩn bị dữ liệu chống rò rỉ theo giờ Moscow (`UTC+3`), hệ thống Baseline (`H=1` & `H=3`) và mô hình chốt **Wide Rolling (`H3 175v` & `H4 211v`)**.
+## Bắt đầu từ đâu
 
-## Báo cáo & Bản trình bày chính
+- **Xem bản trình bày.** Bộ All MBD mini gồm 28 slide, từ khám phá dữ liệu đến kết quả H=3 và phụ lục kiểm chứng H=1. Mở HTML trong trình duyệt và bấm **G** để xem mục lục. [Bản trình bày HTML](docs/presentations/index.html) · [Canva](https://canva.link/yq4zss72ntwfh2v)
+- **Chuẩn bị thuyết trình.** Tài liệu có lời thoại theo từng slide, nhịp gợi ý 12 phút, câu chuyển và phần hỏi đáp. [Hướng dẫn thuyết trình](docs/presentations/HUONG_DAN_THUYET_TRINH_MBD_MINI.md)
+- **Xem dữ liệu và kết quả.** Bắt đầu bằng Notebook 00 để xem các bảng, Notebook 01 để đọc EDA và Notebook 17 để xem kết quả H=3. [Xem mẫu dữ liệu](notebooks/00_data_preview_head5.ipynb) · [EDA tổng hợp](notebooks/01_eda_full.ipynb) · [Notebook 17](notebooks/models/17_h3_burnin1_from_nb16_colab.ipynb)
 
-### Bản trình bày (`presentations/`)
-- **[`All MBD mini.pdf`](presentations/All%20MBD%20mini.pdf)** & **[`All MBD mini.html`](presentations/All%20MBD%20mini.html)** *(26 slides — bản tổng hợp chính thức)*: Gồm 4 phần liên mạch:
-  1. Hiểu dữ liệu (*Understanding Data*)
-  2. Phát hiện chuyên sâu (*Deep Insights*)
-  3. Mô hình `H=3 Wide Rolling` & cập nhật `H4 (211 biến)`
-  4. Phụ lục đối chiếu OOT (`H3 175v` vs `H4 211v`)
-- Bộ deck thành phần:
-  - [`MBD_MINI_UNDERSTANDING_DATA_SELECTED.pdf`](presentations/MBD_MINI_UNDERSTANDING_DATA_SELECTED.pdf) / [`understanding-data.html`](presentations/understanding-data.html) *(và bản đầy đủ 24 slides [`MBD MINI UNDERSTANDING DATA.pdf`](presentations/MBD%20MINI%20UNDERSTANDING%20DATA.pdf))*
-  - [`MBD_MINI_DEEP_INSIGHTS_CANVA_6.pdf`](presentations/MBD_MINI_DEEP_INSIGHTS_CANVA_6.pdf) / [`deep-insights.html`](presentations/deep-insights.html) *(và bản đầy đủ 8 slides [`MBD_MINI_DEEP_INSIGHTS_DECK.pdf`](presentations/MBD_MINI_DEEP_INSIGHTS_DECK.pdf))*
-  - [`H3_WIDE_ROLLING_PRESENTATION.pdf`](presentations/H3_WIDE_ROLLING_PRESENTATION.pdf) / [`H3_WIDE_ROLLING_PRESENTATION_CANVA.pptx`](presentations/H3_WIDE_ROLLING_PRESENTATION_CANVA.pptx) / [`h3-wide-rolling.html`](presentations/h3-wide-rolling.html)
+## Kết quả H=3 trong bộ slide chính
 
-### Báo cáo kỹ thuật (`docs/reports/`)
-- **[`H3_WIDE_ROLLING_REPORT.md`](docs/reports/H3_WIDE_ROLLING_REPORT.md)**: Báo cáo kỹ thuật toàn diện `H=3 Wide Rolling`, locked test song song `10/2022–11/2022` và đối chiếu `H3 175v` vs `H4 211v`.
-- **[`H4_ROLLING_REPORT.md`](docs/reports/H4_ROLLING_REPORT.md)** & **[`H4_FEATURE_LINEAGE_AUDIT.md`](docs/reports/H4_FEATURE_LINEAGE_AUDIT.md)**: Báo cáo thực nghiệm `H4 rolling` (211 biến `B0`, 34 biến `B1`, SHAP) và đối chiếu phả hệ đặc trưng từ `V2–H3` sang `H4`.
-- **[`H3_PROPENSITY_REPORT.md`](docs/reports/H3_PROPENSITY_REPORT.md)**: Tái thiết kế bài toán `H=3` (Stage 1 Top-50, 6 kiểm chứng cảnh báo, Stage 2 FE-150).
-- **[`BASELINE_V2.md`](docs/reports/BASELINE_V2.md)**, **[`BASELINE.md`](docs/reports/BASELINE.md)**, **[`BASELINE_V1_VS_V2_DIFF.md`](docs/reports/BASELINE_V1_VS_V2_DIFF.md)** & **[`FE_V1_ABLATION_REPORT.md`](docs/reports/FE_V1_ABLATION_REPORT.md)**: Hệ thống Baseline `H=1` chuẩn Moscow (`Protocol A` & `Protocol B` Rolling OOC) và ablation `FE-v1`.
+Tại mốc dự báo `T`, nhãn H=3 ghi nhận khách mua trong ít nhất một tháng thuộc `T`, `T+1` và `T+2`. Đặc trưng hành vi chỉ dùng sự kiện trước 00:00 ngày đầu tháng `T` theo giờ Moscow (UTC+3). Notebook 17 dùng 02/2022 để tạo lịch sử nhãn ban đầu, chọn cấu hình qua ba mốc Validation 06–08/2022 rồi khóa cấu hình trước khi chấm Test ở mốc 11/2022. Kỳ Test dự báo cửa sổ 11/2022–01/2023 cho toàn bộ 100.224 khách, trong đó 2.173 khách mua. Cùng một khách có thể xuất hiện ở các mốc Train và Test khác nhau. [Notebook 17](notebooks/models/17_h3_burnin1_from_nb16_colab.ipynb) · [Đặc tả lịch đánh giá](src/configs/h3_burnin1_oot_spec.json)
 
-## Cấu trúc thư mục
+| Mô hình | PR-AUC · 112 → 224 biến | Lift@1% · 112 → 224 biến |
+| --- | ---: | ---: |
+| LightGBM | 0,07878 → 0,08843 | 7,36× → 8,65× |
+| CatBoost | 0,08029 → 0,09175 | 7,13× → 8,78× |
 
-| Đường dẫn | Vai trò |
+PR-AUC đánh giá chất lượng xếp hạng với nhãn mua hiếm. Lift@1% là tỷ lệ mua của nhóm 1% khách có điểm cao nhất chia cho tỷ lệ mua toàn tệp ở cùng mốc. Trong kỳ Test này, top 1% của CatBoost với 224 biến có tỷ lệ mua 19,04%, so với 2,17% toàn tệp. [Kết quả Test trên slide](docs/presentations/index.html#slide-21)
+
+## Các thử nghiệm trước
+
+- **H=1 từ baseline đến update.** Notebook 16 lưu kết quả Test theo tháng và các kiểm tra bổ sung dùng trong phụ lục slide. [Notebook 16](notebooks/models/16_h1_baseline_to_update_colab.ipynb)
+- **H=3 và H=4 Wide Rolling.** Các thử nghiệm ở Notebook 14–15 có giao thức và kỳ đánh giá riêng. [Báo cáo H=3](docs/reports/H3_WIDE_ROLLING_REPORT.md) · [Báo cáo H=4](docs/reports/H4_ROLLING_REPORT.md) · [Slide Wide Rolling](docs/presentations/h3-wide-rolling.html)
+- **Baseline và phân tích đóng góp đặc trưng.** Danh mục tài liệu tập hợp Baseline v1/v2, FE-v1, các bộ slide thành phần và kiểm toán dữ liệu. [Tài liệu dự án](docs/README.md)
+
+## Cấu trúc dự án
+
+| Đường dẫn | Nội dung |
 | --- | --- |
-| [`docs/`](docs/README.md) | Tài liệu dự án: từ điển dữ liệu ([`dict/mbd_mini.md`](docs/dict/mbd_mini.md)), mô tả tập dữ liệu ([`DATASETS.md`](docs/DATASETS.md)), đặc tả đóng băng (`*_FROZEN_SPEC.md`), báo cáo kỹ thuật ([`docs/reports/`](docs/reports/)) và bảng/hình EDA nền |
-| [`notebooks/`](notebooks/README.md) | **15 notebook** đầy đủ từ EDA báo cáo (`01`–`05`), chuẩn bị & hợp nhất dữ liệu (`06`–`07`), Baseline `H=1`/`H=3` (`08`–`13`) đến `H3`/`H4` Wide Rolling trên Colab (`14`–`15`) |
-| [`src/`](src/README.md) | Mã nguồn core: 5 package EDA tái sử dụng (`data_io`, `data_profiler`, `data_audit`, `eda_advanced`, `eda_report`), thư viện bài toán MBD-mini (`mbd_mini_eda`, `propensity_data`, `propensity_model`, `baseline_v2`, `h3_pipeline`), [`src/scripts/`](src/scripts/README.md), [`src/configs/`](src/configs/) và bộ kiểm thử [`src/tests/`](src/tests/) |
-| [`sample_data/`](sample_data/README.md) | Dữ liệu Parquet mẫu phân tầng của `1.000` khách hàng (`seed=42`) để xem nhanh cấu trúc MBD-mini |
-| [`presentations/`](presentations/) | Bộ bản trình bày PDF, HTML và PPTX Canva chính thức |
-| [`outputs/`](outputs/) | Kết quả thực nghiệm, bảng metrics, biểu đồ và artifact phục vụ báo cáo |
-| `data/` | Dữ liệu cục bộ (Git-ignored): bộ gốc `data/MBD-mini/` và bảng hợp nhất `data/processed/` |
-| [`pyproject.toml`](pyproject.toml) | Khai báo Python, package, CLI và toàn bộ dependency |
-| [`README.md`](README.md) | Tài liệu mô tả tổng quan repository |
+| [`notebooks/`](notebooks/README.md) | Xem trước dữ liệu, EDA, chuẩn bị và hợp nhất dữ liệu |
+| [`notebooks/models/`](notebooks/models/) | Notebook 08–17 cho baseline, kiểm chứng và thực nghiệm mô hình |
+| [`docs/`](docs/README.md) | Từ điển dữ liệu, đặc tả, báo cáo, bộ slide và hướng dẫn thuyết trình |
+| [`src/`](src/README.md) | Mã Python, cấu hình, script và kiểm thử |
+| [`sample_data/`](sample_data/README.md) | Dữ liệu Parquet mẫu phân tầng của 1.000 khách hàng |
+| `data/` | Dữ liệu gốc và dữ liệu xử lý trên máy, được Git bỏ qua |
 
-## Cài đặt & Kiểm thử
+## Cài đặt và kiểm tra trên Windows
 
-Yêu cầu Python 3.10+ (Python 3.11+ cho DuckDB). Để chạy trên toàn bộ dữ liệu gốc, đặt bộ [ai-lab/MBD-mini](https://huggingface.co/datasets/ai-lab/MBD-mini) tại `data/MBD-mini/`.
+Dùng **Python 3.11 trở lên** để cài DuckDB cho luồng chuẩn bị dữ liệu và mô hình. Chạy từ thư mục gốc dự án. Để tái lập trên toàn bộ dữ liệu, đặt dữ liệu gốc tại `data/MBD-mini/` theo cấu trúc được mô tả trong tài liệu. [Mô tả tập dữ liệu](docs/DATASETS.md) · [Nguồn MBD-mini](https://huggingface.co/datasets/ai-lab/MBD-mini)
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -e ".[eda,prepare,model,notebook,presentation]"
+.venv/Scripts/python.exe -m pip install -e ".[eda,prepare,model,notebook]"
 .venv/Scripts/python.exe -m unittest discover -s src/tests
 .venv/Scripts/python.exe src/scripts/sync_preparation_notebook.py --check
 ```
-
-## Quy ước nghiên cứu chính
-
-Mọi phân tích chuyên sâu và mô hình hóa sử dụng toàn bộ `100.224` khách hàng và mốc cutoff `00:00` ngày mùng 1 tháng nhãn theo giờ Moscow (`Europe/Moscow`, `UTC+3`), đặc trưng chỉ lấy sự kiện nghiêm ngặt trước cutoff (`event_time_msk < cutoff_msk`). Với bài toán `H=3` (`y_h3`), áp dụng chia 5-fold tách khách (`Out-of-Client`) kết hợp embargo 2 tháng giữa các kỳ huấn luyện và tập kiểm định ngoài thời gian (`Locked OOT Test`).
