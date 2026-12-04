@@ -12,6 +12,7 @@
 
 ## 2. Báo cáo mô hình hóa & Kiểm toán ([`reports/`](reports/))
 - [Notebook 17](../notebooks/models/17_h3_burnin1_from_nb16_colab.ipynb) và [đặc tả H=3 OOT](../src/configs/h3_burnin1_oot_spec.json) ghi lại lịch đánh giá và kết quả của bộ slide chính.
+- [Đề xuất kiểm chứng độc lập khi bỏ `DIALOG`](reports/no_dialog_independent_verification.md) mô tả cách chạy lại bước chọn biến và huấn luyện với các nguồn dữ liệu còn lại.
 - [`reports/H3_WIDE_ROLLING_REPORT.md`](reports/H3_WIDE_ROLLING_REPORT.md): Báo cáo kỹ thuật toàn diện `H=3 Wide Rolling` & đối chiếu `H3 175v` vs `H4 211v`.
 - [`reports/H4_ROLLING_REPORT.md`](reports/H4_ROLLING_REPORT.md): Kết quả thực nghiệm `H4 rolling` (211 biến `B0`, 34 biến `B1`, OOT tháng 10–11, SHAP).
 - [`reports/H4_FEATURE_LINEAGE_AUDIT.md`](reports/H4_FEATURE_LINEAGE_AUDIT.md): Đối chiếu phả hệ đặc trưng từ `V2–H3` sang `H4`.

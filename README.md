@@ -24,6 +24,7 @@ PR-AUC đánh giá chất lượng xếp hạng với nhãn mua hiếm. Lift@1% 
 | [`src/`](src/README.md) | Mã Python, cấu hình, script và kiểm thử |
 | [`sample_data/`](sample_data/README.md) | Dữ liệu Parquet mẫu phân tầng của 1.000 khách hàng |
 | `data/` | Dữ liệu gốc và dữ liệu xử lý trên máy, được Git bỏ qua |
+| `outputs/` | Bảng chỉ số và hình đã công bố, cùng thư mục đầu ra khi chạy lại thí nghiệm |
 
 ## Cài đặt và kiểm tra trên Windows
 
