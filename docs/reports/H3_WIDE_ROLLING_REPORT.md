@@ -2,7 +2,7 @@
 
 ## Kết quả H3 Baselines (175 biến & 211 biến B0 H4) & Đối chiếu với H4 · 01/12/2026
 
-Lượt chạy [`notebooks/14_h3_wide_rolling_colab.ipynb`](../../notebooks/14_h3_wide_rolling_colab.ipynb) (commit `c7fb30c`, GPU Tesla T4, run `c90657c932fdf55e2bea`) đánh giá **7 cấu hình** trên cùng giao thức `LABELS_READY_NEXT_MONTH = True` (`lag = 0`), 5 fold tách khách, `seed = 42`, `400` cây (`depth = 6`, `lr = 0,05`, `l2 = 20`):
+Lượt chạy [`notebooks/models/14_h3_wide_rolling_colab.ipynb`](../../notebooks/models/14_h3_wide_rolling_colab.ipynb) (commit `c7fb30c`, GPU Tesla T4, run `c90657c932fdf55e2bea`) đánh giá **7 cấu hình** trên cùng giao thức `LABELS_READY_NEXT_MONTH = True` (`lag = 0`), 5 fold tách khách, `seed = 42`, `400` cây (`depth = 6`, `lr = 0,05`, `l2 = 20`):
 - **Bộ 175 biến H3 (`BASELINE_COLUMNS`):** `119` biến `raw_trx_*` + `28` biến `raw_geo_*` (cửa sổ `7/14/30/180/all`) + `28` biến `raw_dialog_*` — **không có** `22` biến `raw_prior_p1..p4_*` và `14` biến `raw_geo_60/90_*`.
 - **Bộ 211 biến B0 H4 (`H4_B0_COLUMNS`):** toàn bộ `175` biến trên + `22` `raw_prior_p1..p4_*` + `14` `raw_geo_60/90_*`.
 - **`rule` (2 biến):** cộng rank phần trăm `raw_trx_30_count` và `raw_dialog_30_count` (khác `B0_rule` H4 có dùng `prior`).
@@ -117,7 +117,8 @@ Các phần dưới đây mô tả lượt chạy `9200c98`. Điểm và cấu h
 
 
 **Ngày hoàn thành:** 29/11/2026  
-**Notebook thực thi:** [notebooks/14_h3_wide_rolling_colab.ipynb](../../notebooks/14_h3_wide_rolling_colab.ipynb) (commit `9200c98`, Google Colab **GPU NVIDIA L4**)  
+**Notebook thực thi:** [notebooks/models/14_h3_wide_rolling_colab.ipynb](../../notebooks/models/14_h3_wide_rolling_colab.ipynb) (commit `9200c98`, Google Colab **GPU NVIDIA L4**)
+
 **Phạm vi dữ liệu:** `ai-lab/MBD-mini` — **100.224 khách hàng duy nhất** (`client_split` 5 fold tách khách), 12 tháng nhãn (`2022-02` → `2023-01`), toàn bộ lịch sử trước cutoff Moscow (`UTC+3`) từ `TRX`, `GEO`, `DIALOG` và `TARGETS`.  
 **Kế toán phiên chạy hoàn chỉnh:** `53` lần gọi đánh giá · `26` cấu hình mô hình duy nhất · `440` lượt fit thực tế · `395` checkpoint dự đoán theo fold đã lưu trên Google Drive (`5e89f2e611e549ae6a8a/8beefc05edf5aeadc29a/700a5debd5e2107dc33d`) · tổng thời gian tính toán trên L4 **~2 giờ 05 phút**.
 

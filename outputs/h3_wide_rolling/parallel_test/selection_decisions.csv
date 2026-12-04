@@ -1,0 +1,14 @@
+stage,candidate,accepted,reason
+group,purchase,False,Compared with wide baseline on screening month
+group,trx,True,Compared with wide baseline on screening month
+group,geo,False,Compared with wide baseline on screening month
+group,dialog,False,Compared with wide baseline on screening month
+group,embedding,False,Compared with wide baseline on screening month
+group,dialog_pca,False,Compared with wide baseline on screening month
+group,interactions,True,Compared with wide baseline on screening month
+k,100,True,Compared with wide baseline on screening month
+k,150,False,Compared with wide baseline on screening month
+k,250,False,Compared with wide baseline on screening month
+k,None,True,Compared with wide baseline on screening month
+confirm_k,"{'family': 'cat', 'groups': ['interactions', 'trx'], 'k': None, 'trees': 400, 'depth': 6, 'prior': False}",True,Compared with wide baseline across active Val
+confirm_k,"{'family': 'cat', 'groups': ['interactions', 'trx'], 'k': 100, 'trees': 400, 'depth': 6, 'prior': False}",True,Compared with wide baseline across active Val

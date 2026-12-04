@@ -40,7 +40,7 @@ B0 có PR-AUC quan sát cao nhất trong cả hai tháng. Champion vượt B1 r�
 
 ## Đối chiếu với lượt chạy H3 Baselines mới (01/12/2026)
 
-Lượt chạy H3 mới ([`notebooks/14_h3_wide_rolling_colab.ipynb`](../../notebooks/14_h3_wide_rolling_colab.ipynb), commit `c7fb30c`, 400 cây, 5 fold, `seed = 42`, [CSV trích xuất](../../outputs/h3_wide_rolling/baselines_175/)) cho phép đối chiếu trực tiếp H4 (`B0`, `B1`, `Champion`) với bộ 175 biến H3 (không có `raw_prior_*` và `raw_geo_60/90_*`) và hai mô hình trên chính bộ 211 biến `B0` của H4 (`lgb_211`, `logreg_211`).
+Lượt chạy H3 mới ([`notebooks/models/14_h3_wide_rolling_colab.ipynb`](../../notebooks/models/14_h3_wide_rolling_colab.ipynb), commit `c7fb30c`, 400 cây, 5 fold, `seed = 42`, [CSV trích xuất](../../outputs/h3_wide_rolling/baselines_175/)) cho phép đối chiếu trực tiếp H4 (`B0`, `B1`, `Champion`) với bộ 175 biến H3 (không có `raw_prior_*` và `raw_geo_60/90_*`) và hai mô hình trên chính bộ 211 biến `B0` của H4 (`lgb_211`, `logreg_211`).
 
 | Tháng | Nhánh | Mô hình | Số biến | PR-AUC | Lift@1% | ROC-AUC | LogLoss |
 |---|---|---|---:|---:|---:|---:|---:|
