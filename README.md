@@ -2,11 +2,6 @@
 
 Dự án xếp hạng khách hàng theo khả năng mua ít nhất một trong bốn sản phẩm ngân hàng, dựa trên lịch sử mua, giao dịch (`TRX`), vị trí (`GEO`) và hội thoại (`DIALOG`). MBD-mini có **100.224 khách hàng** và **12 tháng nhãn**, từ 02/2022 đến 01/2023. Hai chân trời dự báo chính là một tháng (`H=1`) và ba tháng (`H=3`).
 
-## Bắt đầu từ đâu
-
-- **Xem bản trình bày.** Bộ All MBD mini gồm 28 slide, từ khám phá dữ liệu đến kết quả H=3 và phụ lục kiểm chứng H=1. Mở HTML trong trình duyệt và bấm **G** để xem mục lục. [Bản trình bày HTML](docs/presentations/index.html) · [Canva](https://canva.link/yq4zss72ntwfh2v)
-- **Chuẩn bị thuyết trình.** Tài liệu có lời thoại theo từng slide, nhịp gợi ý 12 phút, câu chuyển và phần hỏi đáp. [Hướng dẫn thuyết trình](docs/presentations/HUONG_DAN_THUYET_TRINH_MBD_MINI.md)
-- **Xem dữ liệu và kết quả.** Bắt đầu bằng Notebook 00 để xem các bảng, Notebook 01 để đọc EDA và Notebook 17 để xem kết quả H=3. [Xem mẫu dữ liệu](notebooks/00_data_preview_head5.ipynb) · [EDA tổng hợp](notebooks/01_eda_full.ipynb) · [Notebook 17](notebooks/models/17_h3_burnin1_from_nb16_colab.ipynb)
 
 ## Kết quả H=3 trong bộ slide chính
 
@@ -18,12 +13,6 @@ Tại mốc dự báo `T`, nhãn H=3 ghi nhận khách mua trong ít nhất mộ
 | CatBoost | 0,08029 → 0,09175 | 7,13× → 8,78× |
 
 PR-AUC đánh giá chất lượng xếp hạng với nhãn mua hiếm. Lift@1% là tỷ lệ mua của nhóm 1% khách có điểm cao nhất chia cho tỷ lệ mua toàn tệp ở cùng mốc. Trong kỳ Test này, top 1% của CatBoost với 224 biến có tỷ lệ mua 19,04%, so với 2,17% toàn tệp. [Kết quả Test trên slide](docs/presentations/index.html#slide-21)
-
-## Các thử nghiệm trước
-
-- **H=1 từ baseline đến update.** Notebook 16 lưu kết quả Test theo tháng và các kiểm tra bổ sung dùng trong phụ lục slide. [Notebook 16](notebooks/models/16_h1_baseline_to_update_colab.ipynb)
-- **H=3 và H=4 Wide Rolling.** Các thử nghiệm ở Notebook 14–15 có giao thức và kỳ đánh giá riêng. [Báo cáo H=3](docs/reports/H3_WIDE_ROLLING_REPORT.md) · [Báo cáo H=4](docs/reports/H4_ROLLING_REPORT.md) · [Slide Wide Rolling](docs/presentations/h3-wide-rolling.html)
-- **Baseline và phân tích đóng góp đặc trưng.** Danh mục tài liệu tập hợp Baseline v1/v2, FE-v1, các bộ slide thành phần và kiểm toán dữ liệu. [Tài liệu dự án](docs/README.md)
 
 ## Cấu trúc dự án
 
